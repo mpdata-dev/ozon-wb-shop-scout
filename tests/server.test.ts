@@ -38,7 +38,7 @@ function call(method: string, path: string, headers: Record<string, string>, bod
   });
 }
 
-const post = async (path: string, body: unknown) => (await fetch(`http://localhost:${PORT}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
+const post = async (path: string, body: unknown) => (await fetch(`http://127.0.0.1:${PORT}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
 
 describe("the first check", () => {
   it("starts once, right after the seller agreed to its cost", async () => {
@@ -90,7 +90,7 @@ describe("the example", () => {
 describe("the card of a product", () => {
   it("gets the whole price history and the marketplace", async () => {
     const [{ id }] = ctx.db.products();
-    const card: any = await (await fetch(`http://localhost:${PORT}/api/products/${id}`)).json();
+    const card: any = await (await fetch(`http://127.0.0.1:${PORT}/api/products/${id}`)).json();
     expect(card).toMatchObject({ title: "Кружка", storeName: "Магазин", platform: "wb", history: [{ price: 100, available: true }] });
   });
 });
