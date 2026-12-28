@@ -1,0 +1,54 @@
+{
+  "name": "ozon-wb-shop-scout",
+  "version": "0.1.0",
+  "description": "Разведчик магазинов: следит за конкурентами на Ozon и Wildberries и показывает, кто сменил цену, что закончилось и что появилось. Competitor price monitoring for Ozon and Wildberries.",
+  "type": "module",
+  "bin": {
+    "ozon-wb-shop-scout": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "dashboard",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY.md"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/cli.js', 0o755)\"",
+    "dev": "tsx src/cli.ts",
+    "demo": "tsx src/cli.ts demo",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build && npm test",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "ozon",
+    "wildberries",
+    "price-monitoring",
+    "competitor-tracking",
+    "маркетплейсы",
+    "мониторинг цен",
+    "claude-code",
+    "mpdata"
+  ],
+  "author": "mpdata",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mpdata-dev/ozon-wb-shop-scout.git"
+  },
+  "homepage": "https://github.com/mpdata-dev/ozon-wb-shop-scout#readme",
+  "bugs": {
+    "url": "https://github.com/mpdata-dev/ozon-wb-shop-scout/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

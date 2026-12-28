@@ -1,0 +1,42 @@
+{
+  "sellers": [
+    {
+      "id": "50771",
+      "name": "Tasty Coffee",
+      "rating": 4.9,
+      "url": "https://www.ozon.ru/seller/50771/",
+      "premium": true,
+      "legal_name": "ООО \"ТЭЙСТИ КОФЕ\"",
+      "ogrn": "1101831000633",
+      "legal_address": "426006, Россия, Удмуртская Республика, г. Ижевск, ул. Баранова, д. 26, офис 102",
+      "orders": 4000000,
+      "orders_precision": "approximate",
+      "review_count": 783000,
+      "review_count_precision": "approximate",
+      "years_on_marketplace": 5,
+      "working_hours": "согласно режиму работы Ozon",
+      "verified_brands": [
+        {
+          "id": "102064954",
+          "name": "PIX Coffee"
+        },
+        {
+          "id": "83450539",
+          "name": "Tasty Coffee"
+        }
+      ],
+      "unknown": {
+        "inn": "not_shown",
+        "items_sold": "not_shown"
+      }
+    }
+  ],
+  "errors": [],
+  "not_read": [],
+  "meta": {
+    "marketplace": "ozon",
+    "region": "Moscow",
+    "currency": "RUB",
+    "fetched_at": "2026-12-23T19:03:12Z"
+  }
+}

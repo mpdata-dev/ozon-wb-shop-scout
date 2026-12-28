@@ -1,0 +1,215 @@
+{
+  "returned_count": 3,
+  "products": [
+    {
+      "id": "261715291",
+      "title": "Кружка pinterest",
+      "url": "https://www.wildberries.ru/catalog/261715291/detail.aspx",
+      "label": "красный",
+      "options": [
+        {
+          "name": "Цвет",
+          "value": "красный"
+        }
+      ],
+      "availability": "in_stock",
+      "price": 634,
+      "special_price": 614,
+      "special_price_for": "wb_wallet",
+      "old_price": 1999,
+      "price_is_from": false,
+      "stock": 40,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 46,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.9,
+      "review_count": 1078,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "312164862",
+        "name": "Rabbits Pause"
+      },
+      "seller": {
+        "id": "592198",
+        "name": "Rabbits Pause",
+        "rating": 4.9
+      },
+      "sponsored": true,
+      "matches_query": true,
+      "position": 1,
+      "image_urls": [
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/1.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/2.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/3.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/4.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/5.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/6.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/7.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/8.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/9.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/10.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/11.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/12.webp",
+        "https://basket-16.wbbasket.ru/vol2617/part261715/261715291/images/big/13.webp"
+      ],
+      "video_urls": [],
+      "labels": [
+        "Распродажа",
+        "Хорошая цена",
+        "Выбор покупателей"
+      ],
+      "fulfillment": [
+        "seller"
+      ],
+      "match_id": "254441853"
+    },
+    {
+      "id": "2291381636",
+      "title": "Кружки для чая и кофе - подарок на новый год 2027",
+      "url": "https://www.wildberries.ru/catalog/2291381636/detail.aspx",
+      "label": "красный, зеленый, белый",
+      "options": [
+        {
+          "name": "Цвет",
+          "value": "красный, зеленый, белый"
+        }
+      ],
+      "availability": "in_stock",
+      "price": 2001,
+      "special_price": 1940,
+      "special_price_for": "wb_wallet",
+      "old_price": 7526,
+      "price_is_from": false,
+      "stock": 40,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 33,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4,
+      "review_count": 1,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "9658",
+        "name": "Montserrat"
+      },
+      "seller": {
+        "id": "92351",
+        "name": "МАРКЕТСПЕЙС низких цен",
+        "rating": 4.9
+      },
+      "sponsored": true,
+      "matches_query": true,
+      "position": 2,
+      "image_urls": [
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/1.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/2.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/3.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/4.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/5.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/6.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/7.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/8.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/9.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/10.webp",
+        "https://basket-58.wbbasket.ru/vol22913/part2291381/2291381636/images/big/11.webp"
+      ],
+      "video_urls": [],
+      "labels": [
+        "Распродажа",
+        "Оригинал",
+        "Новинка"
+      ],
+      "fulfillment": [
+        "marketplace"
+      ],
+      "match_id": "1464728501"
+    },
+    {
+      "id": "637519274",
+      "title": "Кружка новогодняя пинтерест с ложкой",
+      "url": "https://www.wildberries.ru/catalog/637519274/detail.aspx",
+      "label": "розовый",
+      "options": [
+        {
+          "name": "Цвет",
+          "value": "розовый"
+        }
+      ],
+      "availability": "in_stock",
+      "price": 975,
+      "special_price": 945,
+      "special_price_for": "wb_wallet",
+      "old_price": 3250,
+      "price_is_from": false,
+      "stock": 40,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 33,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.9,
+      "review_count": 1859,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "312249953",
+        "name": "PRETHOME"
+      },
+      "seller": {
+        "id": "250054892",
+        "name": "PRETHOME",
+        "rating": 4.9
+      },
+      "sponsored": true,
+      "matches_query": true,
+      "position": 3,
+      "image_urls": [
+        "https://basket-31.wbbasket.ru/vol6375/part637519/637519274/images/big/1.webp",
+        "https://basket-31.wbbasket.ru/vol6375/part637519/637519274/images/big/2.webp",
+        "https://basket-31.wbbasket.ru/vol6375/part637519/637519274/images/big/3.webp",
+        "https://basket-31.wbbasket.ru/vol6375/part637519/637519274/images/big/4.webp",
+        "https://basket-31.wbbasket.ru/vol6375/part637519/637519274/images/big/5.webp",
+        "https://basket-31.wbbasket.ru/vol6375/part637519/637519274/images/big/6.webp"
+      ],
+      "video_urls": [],
+      "labels": [
+        "Распродажа",
+        "Выбор покупателей"
+      ],
+      "fulfillment": [
+        "marketplace"
+      ],
+      "match_id": "1015555316"
+    }
+  ],
+  "products_complete": false,
+  "incomplete_reason": "not_loaded",
+  "total": 119294,
+  "total_precision": "approximate",
+  "corrected_query": null,
+  "next_cursor": "wb.AAAAAAAAAAAAAAAAtMzrVSOoZnRNGvSuO9KQv0i0H02Nt786cYwevU9U7iOQsYlDyf7-wxGJv-TuAff0tH6MSnmQA4sOZnTAqSCZWGRmX5v-qYuu8dWUZIIfcq38-IAy9fXYw7HJ8BQtA1sOQ6Q0a3r5PSX5JD8qXP6q4OfzHSaJHOXLMr-7dZ-QFr-0SGGTi7yhmd-Ma8zoIKVWrUjunNQpfh6rE3xqviVJmiltAZnjq_0qGnFzYpyqN_Snp_Bs1e9y",
+  "unknown": {
+    "condition": "not_shown",
+    "variants": "not_loaded"
+  },
+  "meta": {
+    "marketplace": "wb",
+    "region": "Moscow",
+    "currency": "RUB",
+    "fetched_at": "2026-12-17T19:03:16Z"
+  }
+}

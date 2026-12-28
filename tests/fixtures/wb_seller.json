@@ -1,0 +1,35 @@
+{
+  "sellers": [
+    {
+      "id": "1418867",
+      "name": "JOYCITY",
+      "rating": 4.8,
+      "url": "https://www.wildberries.ru/seller/1418867",
+      "premium": false,
+      "legal_name": "ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ \"ТАЙКОНГ\"",
+      "inn": "0800011139",
+      "ogrn": "1230800005523",
+      "kpp": "771401001",
+      "legal_address": "125315, г. Москва, вн.тер.г. муниципальный округ Аэропорт, пр-д Большой Коптевский, д. 3, стр. 1, помещ. 427",
+      "items_sold": 3314273,
+      "items_sold_precision": "exact",
+      "review_count": 1129285,
+      "review_count_precision": "exact",
+      "redeemed_percent": 39,
+      "on_time_percent": 98.41,
+      "years_on_marketplace": 3,
+      "registered_at": "2023-10-23T10:11:28Z",
+      "unknown": {
+        "orders": "not_shown"
+      }
+    }
+  ],
+  "errors": [],
+  "not_read": [],
+  "meta": {
+    "marketplace": "wb",
+    "region": "Moscow",
+    "currency": "RUB",
+    "fetched_at": "2026-12-23T19:03:11Z"
+  }
+}

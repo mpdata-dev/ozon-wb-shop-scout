@@ -1,0 +1,27 @@
+{
+  "version": "7.0.2",
+  "routes": {
+    "/v1/{marketplace}/products": {
+      "query": null,
+      "category_id": null,
+      "brand_ids": null,
+      "seller_ids": null,
+      "attribute_ids": null,
+      "price_min": null,
+      "price_max": null,
+      "sort": null,
+      "limit": null,
+      "cursor": null,
+      "include": [
+        "variants"
+      ]
+    },
+    "/v1/{marketplace}/prices": {
+      "product_ids": null,
+      "include": [
+        "seller"
+      ]
+    },
+    "/v1/{marketplace}/sellers/{seller_ids}": {}
+  }
+}

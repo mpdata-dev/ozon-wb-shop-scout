@@ -1,0 +1,480 @@
+{
+  "products": [
+    {
+      "id": "152540730",
+      "title": "Кроссовки спортивные на платформе демисезонные",
+      "url": "https://www.wildberries.ru/catalog/152540730/detail.aspx",
+      "label": "белый",
+      "options": [
+        {
+          "name": "Цвет",
+          "value": "белый"
+        }
+      ],
+      "availability": "in_stock",
+      "price": 1107,
+      "special_price": 1073,
+      "special_price_for": "wb_wallet",
+      "old_price": 2928,
+      "price_is_from": true,
+      "cheapest_variant_id": "285949180",
+      "cheapest_variant_value": "45",
+      "stock": 361,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 29,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": 4.8,
+      "review_count": 154379,
+      "review_count_precision": "exact",
+      "brand": {
+        "id": "263556",
+        "name": "JOYCITY"
+      },
+      "seller": {
+        "id": "1418867",
+        "name": "JOYCITY",
+        "rating": 4.8
+      },
+      "image_urls": [
+        "https://basket-10.wbbasket.ru/vol1525/part152540/152540730/images/big/1.webp"
+      ],
+      "labels": [
+        "Распродажа",
+        "Хорошая цена",
+        "Оригинал",
+        "Выбор покупателей"
+      ],
+      "promotions": [],
+      "fulfillment": [
+        "marketplace"
+      ],
+      "match_id": "230503430",
+      "variants": [
+        {
+          "id": "152540730",
+          "variant_id": "256103181",
+          "label": "белый • 36",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "36"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 56,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "256103182",
+          "label": "белый • 37",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "37"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 56,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "256103183",
+          "label": "белый • 38",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "38"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 44,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "256103184",
+          "label": "белый • 39",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "39"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 44,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "256103185",
+          "label": "белый • 40",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "40"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 44,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "256103186",
+          "label": "белый • 41",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "41"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 44,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "285949177",
+          "label": "белый • 42",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "42"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 1,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 56,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "285949178",
+          "label": "белый • 43",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "43"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 29,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "285949179",
+          "label": "белый • 44",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "44"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 29,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "285949180",
+          "label": "белый • 45",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "45"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1107,
+          "special_price": 1073,
+          "special_price_for": "wb_wallet",
+          "old_price": 2928,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 29,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "286814468",
+          "label": "белый • 35",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "35"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 1373,
+          "special_price": 1331,
+          "special_price_for": "wb_wallet",
+          "old_price": 3630,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 56,
+              "fee": 0
+            }
+          ]
+        },
+        {
+          "id": "152540730",
+          "variant_id": "375171979",
+          "label": "белый • 46",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            },
+            {
+              "name": "Размер",
+              "value": "46"
+            }
+          ],
+          "availability": "unavailable",
+          "price": null,
+          "special_price": null,
+          "delivery": [],
+          "unknown": {
+            "stock": "not_shown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1313776942",
+      "title": "ПЛАСТИЛИНОВЫЙ Кружка с именем или прозвищем",
+      "url": "https://www.wildberries.ru/catalog/1313776942/detail.aspx",
+      "label": "белый",
+      "options": [
+        {
+          "name": "Цвет",
+          "value": "белый"
+        }
+      ],
+      "availability": "in_stock",
+      "price": 746,
+      "special_price": 723,
+      "special_price_for": "wb_wallet",
+      "old_price": 1784,
+      "price_is_from": false,
+      "stock": 36,
+      "stock_precision": "at_least",
+      "delivery": [
+        {
+          "hours": 117,
+          "fee": 0
+        }
+      ],
+      "ships_from": "RU",
+      "adult": false,
+      "rating": null,
+      "review_count": 0,
+      "review_count_precision": "exact",
+      "brand": null,
+      "seller": {
+        "id": "362012",
+        "name": "Нейро-Кружки",
+        "rating": 4.9
+      },
+      "image_urls": [
+        "https://basket-45.wbbasket.ru/vol13137/part1313776/1313776942/images/big/1.webp"
+      ],
+      "labels": [],
+      "promotions": [],
+      "fulfillment": [
+        "seller"
+      ],
+      "match_id": "1063339543",
+      "variants": [
+        {
+          "id": "1313776942",
+          "variant_id": "1313776942",
+          "label": "белый",
+          "options": [
+            {
+              "name": "Цвет",
+              "value": "белый"
+            }
+          ],
+          "availability": "in_stock",
+          "price": 746,
+          "special_price": 723,
+          "special_price_for": "wb_wallet",
+          "old_price": 1784,
+          "stock": 36,
+          "stock_precision": "at_least",
+          "delivery": [
+            {
+              "hours": 117,
+              "fee": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "id": "50000000",
+      "code": "not_found"
+    }
+  ],
+  "not_read": [],
+  "unknown": {
+    "condition": "not_shown"
+  },
+  "meta": {
+    "marketplace": "wb",
+    "region": "Moscow",
+    "currency": "RUB",
+    "fetched_at": "2026-12-17T19:03:16Z"
+  }
+}
