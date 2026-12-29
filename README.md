@@ -7,15 +7,15 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/cover-phone-dark.svg">
     <source media="(max-width: 600px)" srcset="assets/cover-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.svg">
-    <img src="assets/cover-light.svg" width="100%" alt="Конкурент снизил цену. Вы это увидите. Бинокль ведёт вдоль полок магазина и останавливается на домике для кошки: 1 990 рублей вместо 2 290. Магазины и цены выдуманы.">
+    <img src="assets/cover-light.svg" width="100%" alt="Конкурент снизил цену. Вы это увидите. Бинокль ведёт вдоль полок магазина и останавливается на домике для кошки: 1 990 рублей вместо 2 290">
   </picture>
 </p>
 
-<p align="center"><a href="#demo"><img src="assets/button-demo.svg" height="44" alt="Посмотреть пример"></a>&nbsp; <a href="#start"><img src="assets/button-start.svg" height="44" alt="Следить за магазином"></a></p>
+<p align="center"><a href="https://github.com/mpdata-dev/ozon-wb-shop-scout#demo"><img src="assets/button-demo.svg" height="44" alt="Посмотреть пример"></a>&nbsp; <a href="https://github.com/mpdata-dev/ozon-wb-shop-scout#start"><img src="assets/button-start.svg" height="44" alt="Следить за магазином"></a></p>
 
 <h1 align="center">Что изменилось у конкурентов на Ozon и Wildberries, на одной странице</h1>
 
-**Разведчик магазинов** следит за ценами и товарами конкурентов. Работает на вашем компьютере, код открыт. В ваш кабинет не заходит и доступа не просит. <a id="demo"></a>Вот готовый пример с тремя выдуманными зоомагазинами, ключ для него не нужен:
+**Разведчик магазинов** следит за ценами и товарами конкурентов. Работает на вашем компьютере, код открыт. В ваш кабинет не заходит и доступа не просит. <a id="demo"></a>Вот готовый пример с тремя зоомагазинами, ключ для него не нужен:
 
 ```bash
 npx ozon-wb-shop-scout demo
@@ -45,7 +45,7 @@ npx ozon-wb-shop-scout demo
 
 ## <img src="assets/icon-why.svg" width="30" height="30" align="top" alt=""> Что вы увидите утром
 
-Обходить чужие магазины самому больше не нужно. Вот что Разведчик замечает:
+Вот что Разведчик замечает:
 
 <p>
 <picture>
@@ -86,9 +86,9 @@ npx ozon-wb-shop-scout run
 </picture>
 </p>
 
-Настройка откроется в браузере и попросит ключ. Данные даёт наш сервис MPData. Бесплатно 1 000 кредитов в месяц, без карты: этого хватит, чтобы каждый день проверять два магазина на Ozon, на 40 и 100 товаров, и один на Wildberries, на 500. Расход программа назовёт до первой проверки. Если нужно больше, есть [тарифы](https://mpdata.dev/pricing?utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout). [Взять ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout).
+Настройка откроется в браузере и попросит ключ. Данные даёт наш сервис MPData. 1 000 кредитов в месяц бесплатно, без карты. Расход программа назовёт до первой проверки. Если нужно больше, есть [тарифы](https://mpdata.dev/pricing?utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout). [Взять ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout).
 
-Магазины он проверяет раз в день, пока открыто окно терминала, а новости ждут вас в панели. На Ozon смотрит первые 100 товаров магазина, на Wildberries первые 500, число можно поменять.
+Разведчик проверяет магазины раз в день, пока открыто окно терминала. На Ozon смотрит первые 100 товаров магазина, на Wildberries первые 500, число можно поменять.
 
 ## <img src="assets/icon-ideas.svg" width="30" height="30" align="top" alt=""> Что продавать, если вы только начинаете
 
@@ -99,7 +99,7 @@ npx ozon-wb-shop-scout run
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/ideas-phone-dark.webp">
   <source media="(max-width: 600px)" srcset="assets/ideas-phone-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/ideas-dark.webp">
-  <img src="assets/ideas-light.webp" width="100%" alt="Раздел «Идеи». Домик для кошки есть у трёх магазинов: 1 990, 2 790 и 2 790 рублей по карте. Комплекс для кошек есть у двух, купить можно у одного. Магазины и цены выдуманы.">
+  <img src="assets/ideas-light.webp" width="100%" alt="Раздел «Идеи». Домик для кошки есть у трёх магазинов: 1 990, 2 790 и 2 790 рублей по карте. Комплекс для кошек есть у двух, купить можно у одного.">
 </picture>
 </p>
 

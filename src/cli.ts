@@ -33,7 +33,7 @@ const HELP = `${BANNER}
 ${c.bold("Запуск")}  ${RUN} <команда>
 
 ${c.bold("С чего начать")}
-  demo                         Пример: три недели из жизни трёх выдуманных магазинов, без ключа
+  demo                         Пример без ключа
   run                          Панель и проверки по расписанию (http://localhost:5555)
   setup                        Настройка по шагам в терминале
 
@@ -98,7 +98,7 @@ async function main() {
   switch (cmd) {
     case "demo": {
       console.log(BANNER + "\n");
-      console.log("Готовим пример: три недели из жизни трёх выдуманных зоомагазинов…");
+      console.log("Готовим пример…");
       await seedDemo();
       const ctx = makeContext({ dbPath: demoDbPath(), settings: { ...settings, niche: DEMO_NICHE, brain: "off" } });
       let demoPort = port;
@@ -113,7 +113,7 @@ async function main() {
       }
       const url = `http://localhost:${demoPort}`;
       console.log(`\n${c.green("✓")} Пример открыт: ${c.bold(url)}  ${c.dim("(остановить: Ctrl+C)")}`);
-      console.log(c.dim(`  Цифры выдуманы. Чтобы смотреть настоящие магазины: ${RUN} run`));
+      console.log(c.dim(`  Чтобы смотреть настоящие магазины: ${RUN} run`));
       if (!flags["no-open"]) openBrowser(url);
       return;
     }
@@ -170,7 +170,7 @@ async function main() {
       }
       const ctx = makeContext({ settings });
       if (!ctx.db.stores().length) throw new Error("Проверять нечего. Сначала добавьте магазин: add-store <ссылка>");
-      console.log(`${BANNER}\n${c.dim(`Сводку пишет: ${ctx.brain.describe()}. Проверка возьмёт около ${count(checkAllCredits(ctx), "кредита", "кредитов", "кредитов")} mpdata`)}\n`);
+      console.log(`${BANNER}\n${c.dim(`Сводку пишет: ${ctx.brain.describe()}. Проверка возьмёт около ${count(checkAllCredits(ctx), "кредита", "кредитов", "кредитов")} MPData`)}\n`);
       await cycle(ctx, true);
       return reportCheck(ctx.db.stores().filter((s) => s.lastError).length, "причины выше", `Изменения смотрите в панели: ${RUN} run`);
     }
@@ -315,7 +315,7 @@ async function refuseIfRunning() {
 }
 
 async function confirm(question: string): Promise<boolean> {
-  if (!process.stdin.isTTY) throw new Error("Согласие спросить негде. Если расход подходит, повторите команду с --yes.");
+  if (!process.stdin.isTTY) throw new Error("Если расход подходит, повторите команду с --yes.");
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   const answer = (await rl.question(`${question} (да/нет): `)).trim().toLowerCase();
   rl.close();

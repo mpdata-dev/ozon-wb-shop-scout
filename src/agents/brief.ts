@@ -16,7 +16,7 @@ export async function runBrief(ctx: AgentContext, sinceIso?: string): Promise<Ag
   const events = ctx.db.events({ since, limit: 400 }).filter((e) => e.type !== "brief" && !own.has(e.storeId ?? 0));
   const failed = ctx.db.stores().filter((s) => s.lastError).map((s) => s.name);
   if (!events.length) {
-    return { summary: failed.length ? `Сводки нет: не удалось проверить ${count(failed.length, "магазин", "магазина", "магазинов")}` : "Изменений пока нет, писать не о чем", events: 0 };
+    return { summary: failed.length ? `Сводки нет: не удалось проверить ${count(failed.length, "магазин", "магазина", "магазинов")}` : "Изменений пока нет", events: 0 };
   }
 
   const counts: Partial<Record<EventType, number>> = {};
@@ -77,6 +77,6 @@ export function plainBrief(counts: Partial<Record<EventType, number>>, top: { ty
     changes.length ? `С ${day}: ${changes.join(", ")}.${ideas && ` И ${ideas}.`}` : `С ${day}: ${ideas}.`,
     ...(failed.length ? [`Не удалось проверить: ${failed.join(", ")}. Что там изменилось, неизвестно.`] : []),
     ...bullets,
-    lead ? "→ Сравните свою цену на такой же товар с новой ценой конкурента." : "→ Срочного нет. Посмотрите идеи товаров, когда будет время.",
+    lead ? "→ Сравните свою цену на такой же товар с новой ценой конкурента." : "→ Срочного нет. Посмотрите идеи товаров.",
   ].join("\n");
 }

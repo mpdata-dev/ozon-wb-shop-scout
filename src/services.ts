@@ -89,7 +89,7 @@ export function estimateStores(ctx: AgentContext, inputs: StoreInput[], checkEve
     total: [
       ...(added.size ? ["Если товаров в магазине меньше, меньше и расход."] : []),
       `Если проверять ${howOften(checkEvery)}, это около ${credits(monthly)} в месяц${watched.length && added.size ? " вместе с магазинами, за которыми вы уже следите" : ""}.`,
-      monthly > FREE_CREDITS_A_MONTH ? "Бесплатной 1 000 не хватит: смотрите меньше товаров или проверяйте реже." : "Бесплатно дают 1 000 в месяц.",
+      monthly > FREE_CREDITS_A_MONTH ? "Бесплатных 1 000 не хватит: смотрите меньше товаров или проверяйте реже." : "1 000 вы получите бесплатно.",
       `Если товары пропадут из списка, на сверку каждого магазина уйдёт ещё до ${ctx.settings.missingCheckLimit} за проверку.`,
     ].join(" "),
   };
