@@ -86,7 +86,7 @@ npx ozon-wb-shop-scout run
 </picture>
 </p>
 
-Настройка откроется в браузере и попросит ключ. Данные даёт наш сервис mpdata. Бесплатно 1 000 кредитов в месяц, карта не нужна: этого хватит, чтобы каждый день проверять два магазина на Ozon, на 40 и 100 товаров, и один на Wildberries, на 500. Расход программа назовёт до первой проверки. Если нужно больше, есть [тарифы](https://mpdata.dev/pricing?utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout). [Взять ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout).
+Настройка откроется в браузере и попросит ключ. Данные даёт наш сервис mpdata. Бесплатно 1 000 кредитов в месяц, без карты: этого хватит, чтобы каждый день проверять два магазина на Ozon, на 40 и 100 товаров, и один на Wildberries, на 500. Расход программа назовёт до первой проверки. Если нужно больше, есть [тарифы](https://mpdata.dev/pricing?utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout). [Взять ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout).
 
 Магазины он проверяет раз в день, пока открыто окно терминала, а новости ждут вас в панели. На Ozon смотрит первые 100 товаров магазина, на Wildberries первые 500, число можно поменять.
 
