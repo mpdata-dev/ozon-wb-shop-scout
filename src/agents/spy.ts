@@ -204,7 +204,7 @@ export async function runSpy(ctx: AgentContext, store: Store): Promise<AgentResu
   const spentBefore = ctx.fetcher.spent;
   try {
     const { products, complete, cut } = await adapter.fetchCatalog(parseStoreLink(store.url).sellerId, store.limit);
-    if (!products.length) throw new Error("площадка показала пустой магазин. Старые данные оставили, проверим ещё раз в следующий раз");
+    if (!products.length) throw new Error("площадка показала пустой магазин. Старые данные оставили, проверим в следующий раз");
 
     // In a store read in part a missing product just did not make it into the first `limit`:
     // stop showing it rather than keep its old price, and spend no credits on it.

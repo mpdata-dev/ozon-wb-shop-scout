@@ -64,7 +64,7 @@ export class Brain {
   describe(): string {
     if (this.mode === "claude-code") return "Claude Code, ваша подписка";
     if (this.mode === "api") return `Anthropic API (${this.settings.model || DEFAULT_API_MODEL})`;
-    return "без Claude, по простым правилам";
+    return "сама программа, по простым правилам";
   }
 
   async ask(prompt: string): Promise<string> {

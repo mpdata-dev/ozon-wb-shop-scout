@@ -435,7 +435,7 @@ dialog::backdrop { background: rgb(8 24 17 / .5); }
 </header>
 
 <main>
-  <p class="k-note example" id="example" hidden><b>Учебный пример.</b> Магазины, товары и цены выдуманы.</p>
+  <p class="k-note example" id="example" hidden><b>Пример</b></p>
   <div class="k-empty" id="offline" role="alert" hidden><h2>Панель потеряла связь с программой</h2><p>Проверьте, что окно терминала открыто, и обновите страницу.</p><button class="k-btn" type="button" onclick="location.reload()">Обновить страницу</button></div>
 
   <section data-panel="today" hidden>
@@ -677,7 +677,7 @@ function lens(image, tags = "") {
 }
 /** The hero may still be hidden, the column is not. */
 const heroWidth = () => { const { paddingLeft, paddingRight } = getComputedStyle($("main")); return $("main").clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) - (innerWidth > 1160 ? 72 : innerWidth > 640 ? 56 : 36); };
-$("#first-lens").innerHTML = `${lens("/photos/koshka-1.webp", '<rect x="-88" y="58" width="84" height="32" rx="8" fill="#ffb02e"/><text x="-46" y="80" text-anchor="middle" style="font:600 18px var(--head);fill:#2b1700">1\u00a0990\u00a0₽</text><rect x="4" y="58" width="84" height="32" rx="8" fill="#fff"/><text x="46" y="80" text-anchor="middle" text-decoration="line-through" style="font:600 18px var(--head);fill:#6f7a70">2\u00a0290\u00a0₽</text>')}<figcaption>Пример, цены выдуманы</figcaption>`;
+$("#first-lens").innerHTML = `${lens("/photos/koshka-1.webp", '<rect x="-88" y="58" width="84" height="32" rx="8" fill="#ffb02e"/><text x="-46" y="80" text-anchor="middle" style="font:600 18px var(--head);fill:#2b1700">1\u00a0990\u00a0₽</text><rect x="4" y="58" width="84" height="32" rx="8" fill="#fff"/><text x="46" y="80" text-anchor="middle" text-decoration="line-through" style="font:600 18px var(--head);fill:#6f7a70">2\u00a0290\u00a0₽</text>')}<figcaption>Пример</figcaption>`;
 
 // ------------------------------------------------------------------ price line
 /** Prices by card and for everyone are different prices: draw the kind that is read now. */
@@ -1071,7 +1071,7 @@ async function loadOpps() {
   const list = (await api("/api/events?types=opportunity&limit=60")).sort((a, b) => b.ts.slice(0, 10).localeCompare(a.ts.slice(0, 10)) || (b.detail.score ?? 0) - (a.detail.score ?? 0));
   const fresh = list.filter((e) => e.status === "new");
   $("#ideas-title").textContent = fresh.length ? `${count(fresh.length, "товар, к которому", "товара, к которым", "товаров, к которым")} стоит присмотреться` : list.length ? "Новых идей нет" : "Идей пока нет";
-  $("#ideas-info").textContent = fresh.length ? "Их продают несколько конкурентов, или они заканчивались, возвращались и дорожали. Продаж площадки не показывают, поэтому сначала посчитайте прибыль." : "Нужно несколько проверок хотя бы двух магазинов.";
+  $("#ideas-info").textContent = fresh.length ? "Их продают несколько конкурентов, или они заканчивались, возвращались и дорожали. Продаж площадки не показывают." : "Нужно несколько проверок хотя бы двух магазинов.";
   put($("#ideas-list"), fresh.map((e) => ideaCard(e, { button: true })).join(""));
   put($("#ideas-done"), answered("Уже решили", list.filter((e) => e.status !== "new").map((e) => ideaCard(e)), "ideas"));
 }

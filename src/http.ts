@@ -103,18 +103,18 @@ function explain(res: Response, body: any): string {
     case "unauthorized":
       return `Ключ MPData не подошёл. Проверьте, что скопировали его целиком, или создайте новый: ${KEY_URL}`;
     case "insufficient_credits":
-      return `Не хватает кредитов MPData: нужно ${body.credits_required ?? "больше"}, осталось ${body.credits_remaining ?? "меньше"}. Смотрите меньше товаров или пополните счёт: ${PRICING_URL}`;
+      return `Не хватает кредитов MPData: нужно ${body.credits_required ?? "больше"}, осталось ${body.credits_remaining ?? "меньше"}. Смотрите меньше товаров или докупите кредиты: ${PRICING_URL}`;
     case "not_found":
       return "Площадка не знает такого продавца. Проверьте ссылку на магазин.";
     case "rate_limited":
-      return "Слишком много запросов к MPData, ждать дольше не стали. Повторите через пару минут.";
+      return "Слишком много запросов к MPData. Повторите через пару минут.";
     case "upstream_error":
     case "unavailable":
     case "timeout":
       return "Площадка сейчас не отвечает. Повторите позже, за этот запрос кредиты не списаны.";
     default: {
       const id = res.headers.get("x-request-id");
-      return `mpdata ответила ошибкой ${body?.code ?? res.status}${body?.detail ? `: ${body.detail}` : ""}${id ? ` Номер запроса для поддержки: ${id}.` : ""}`;
+      return `MPData ответил ошибкой ${body?.code ?? res.status}${body?.detail ? `: ${body.detail}` : ""}${id ? ` Номер запроса для поддержки: ${id}.` : ""}`;
     }
   }
 }

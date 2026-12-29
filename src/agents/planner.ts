@@ -38,7 +38,6 @@ export function planNext(ctx: Pick<AgentContext, "db" | "settings">, force = fal
 }
 
 export async function execute(ctx: AgentContext, action: Action): Promise<void> {
-  ctx.log(`Решение: ${action.label}`);
   try {
     let result;
     if (action.kind === "spy") {
