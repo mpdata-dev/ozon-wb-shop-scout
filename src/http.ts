@@ -1,5 +1,5 @@
 /**
- * The client of the mpdata API, shared by every adapter.
+ * The client of the MPData API, shared by every adapter.
  *
  * It waits between requests and repeats only what the API asks to repeat
  * (`retry_after_seconds`); any other error will not go away by itself.
@@ -33,7 +33,7 @@ export class Fetcher {
   /** Credits spent by this process, and what the account has left (null: not known yet). */
   spent = 0;
   remaining: number | null = null;
-  /** The key mpdata refused last. */
+  /** The key MPData refused last. */
   private refusedKey: string | null = null;
 
   constructor(
@@ -96,18 +96,18 @@ export class Fetcher {
   }
 }
 
-const NO_KEY = `Чтобы смотреть настоящие магазины, нужен ключ mpdata: 1 000 кредитов в месяц бесплатно, без карты. Взять ключ: ${KEY_URL}`;
+const NO_KEY = `Чтобы смотреть настоящие магазины, нужен ключ MPData: 1 000 кредитов в месяц бесплатно, без карты. Взять ключ: ${KEY_URL}`;
 
 function explain(res: Response, body: any): string {
   switch (body?.code) {
     case "unauthorized":
-      return `Ключ mpdata не подошёл. Проверьте, что скопировали его целиком, или создайте новый: ${KEY_URL}`;
+      return `Ключ MPData не подошёл. Проверьте, что скопировали его целиком, или создайте новый: ${KEY_URL}`;
     case "insufficient_credits":
-      return `Не хватает кредитов mpdata: нужно ${body.credits_required ?? "больше"}, осталось ${body.credits_remaining ?? "меньше"}. Смотрите меньше товаров или пополните счёт: ${PRICING_URL}`;
+      return `Не хватает кредитов MPData: нужно ${body.credits_required ?? "больше"}, осталось ${body.credits_remaining ?? "меньше"}. Смотрите меньше товаров или пополните счёт: ${PRICING_URL}`;
     case "not_found":
       return "Площадка не знает такого продавца. Проверьте ссылку на магазин.";
     case "rate_limited":
-      return "Слишком много запросов к mpdata, ждать дольше не стали. Повторите через пару минут.";
+      return "Слишком много запросов к MPData, ждать дольше не стали. Повторите через пару минут.";
     case "upstream_error":
     case "unavailable":
     case "timeout":

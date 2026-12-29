@@ -18,7 +18,7 @@ npm run dev -- doctor
 src/
   adapters/      Ozon и Wildberries: ссылки, какую цену сравнивать, сколько товаров в кредите
   agents/        spy (что изменилось), scout (идеи), brief (сводка), planner (расписание)
-  http.ts        запросы к mpdata: ключ, повторы, понятные ошибки
+  http.ts        запросы к MPData: ключ, повторы, понятные ошибки
   brain.ts       как программа спрашивает Claude (Claude Code, API или никак)
   db.ts          данные в одном файле JSON в ~/.shop-scout
   server.ts      сервер панели, только 127.0.0.1

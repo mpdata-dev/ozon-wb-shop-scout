@@ -533,7 +533,7 @@ dialog::backdrop { background: rgb(8 24 17 / .5); }
           </form>
         </div>
         <div class="tile">
-          <h2>Ключ mpdata</h2>
+          <h2>Ключ MPData</h2>
           <p id="key-state"></p>
           <form id="setup-key" style="margin-top:16px"></form>
           <h2 style="margin-top:32px">Кто пишет сводку</h2>
@@ -1008,8 +1008,8 @@ $("#remove-store").onclick = async () => {
 };
 
 // ------------------------------------------------------------------ adding a store
-const keyField = (o) => `<label class="field">Ключ mpdata<input name="key" type="password" autocomplete="off" required></label>
-  <p class="k-note">Данные даёт наш сервис mpdata. Бесплатно 1\u00a0000 кредитов в\u00a0месяц, без карты. <a href="${esc(o.keyUrl)}" target="_blank" rel="noopener">Взять ключ</a></p>`;
+const keyField = (o) => `<label class="field">Ключ MPData<input name="key" type="password" autocomplete="off" required></label>
+  <p class="k-note">Данные даёт наш сервис MPData. Бесплатно 1\u00a0000 кредитов в\u00a0месяц, без карты. <a href="${esc(o.keyUrl)}" target="_blank" rel="noopener">Взять ключ</a></p>`;
 const saveKey = (key) => api("/api/key", { method: "POST", body: { key } });
 
 /** Two steps on purpose: first the cost, then the button that spends it. */
@@ -1125,7 +1125,7 @@ async function loadSetup() {
     showIntervalCost().then((monthly) => { $("#fact-cost").textContent = `около ${count(monthly, "кредита", "кредитов", "кредитов")}`; }).catch(() => {});
   }
 
-  $("#key-state").textContent = { none: "Ключа пока нет, без него программа не прочитает магазины.", saved: "Ключ сохранён на этом компьютере и уходит только в mpdata.", refused: "Этот ключ не подошёл, вставьте другой." }[o.key];
+  $("#key-state").textContent = { none: "Ключа пока нет, без него программа не прочитает магазины.", saved: "Ключ сохранён на этом компьютере и уходит только в MPData.", refused: "Этот ключ не подошёл, вставьте другой." }[o.key];
   put($("#setup-key"), `${keyField(o)}<div class="actions"><button class="k-btn k-quiet" type="submit">${o.key === "saved" ? "Заменить ключ" : "Сохранить ключ"}</button></div>`);
   put($("#brain-box"), o.brainMode === "off"
     ? '<p>Сводку пишет сама программа, по простым правилам.</p><p class="k-note" style="margin-top:8px">Чтобы сводку и идеи писал Claude по вашей подписке, установите <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>, один раз войдите командой claude и перезапустите программу.</p>'

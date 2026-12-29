@@ -56,7 +56,7 @@ ${c.bold("Прочее")}
   help                         Этот список
 
 Данные лежат в ${c.dim(scoutHome())} (другую папку задаёт SHOP_SCOUT_HOME).
-Ключ mpdata: переменная MPDATA_API_KEY или поле в панели.`;
+Ключ MPData: переменная MPDATA_API_KEY или поле в панели.`;
 
 type Flags = Record<string, string | boolean>;
 
@@ -243,7 +243,7 @@ async function main() {
       const stores = makeContext({ settings }).db.stores().length;
       console.log(BANNER + "\n");
       console.log(`${ok(major >= 18)} Node ${process.versions.node}`);
-      console.log(`${ok(!!loadKey())} Ключ mpdata ${loadKey() ? "сохранён, подходит ли он, покажет первая проверка" : `не найден. 1 000 кредитов в месяц бесплатно, без карты: ${KEY_URL}`}`);
+      console.log(`${ok(!!loadKey())} Ключ MPData ${loadKey() ? "сохранён, подходит ли он, покажет первая проверка" : `не найден. 1 000 кредитов в месяц бесплатно, без карты: ${KEY_URL}`}`);
       console.log(`${ok(cli)} Claude Code ${cli ? "найден" : "не найден. Без него сводка простая, по правилам: https://claude.com/claude-code"}`);
       console.log(`${ok(true)} Сводку пишет: ${new Brain(settings).describe()}`);
       console.log(`${ok(true)} Папка с данными: ${scoutHome()}`);
@@ -325,7 +325,7 @@ async function confirm(question: string): Promise<boolean> {
 async function setup(settings: Settings) {
   await refuseIfRunning();
   if (!loadKey()) {
-    throw new Error(`Нужен ключ mpdata: 1 000 кредитов в месяц бесплатно, без карты.\n  1. Создайте ключ: ${KEY_URL}\n  2. Запустите ${RUN} run и вставьте его в панели или задайте переменную MPDATA_API_KEY.`);
+    throw new Error(`Нужен ключ MPData: 1 000 кредитов в месяц бесплатно, без карты.\n  1. Создайте ключ: ${KEY_URL}\n  2. Запустите ${RUN} run и вставьте его в панели или задайте переменную MPDATA_API_KEY.`);
   }
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   const ask = async (q: string, def = "") => (await rl.question(`${q}${def ? c.dim(` (${def})`) : ""}: `)).trim() || def;

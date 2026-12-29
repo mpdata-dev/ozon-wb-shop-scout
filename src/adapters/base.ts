@@ -1,7 +1,7 @@
 /**
  * The adapter contract. One adapter = one marketplace.
  *
- * Both marketplaces answer through the same mpdata API, so the calls live here.
+ * Both marketplaces answer through the same MPData API, so the calls live here.
  * An adapter owns what differs: links, the price it compares and what a credit buys.
  */
 import type { Fetcher } from "../http.js";

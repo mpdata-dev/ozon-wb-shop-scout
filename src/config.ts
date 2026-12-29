@@ -1,4 +1,4 @@
-/** Where the program keeps data, the seller's settings and the mpdata key. */
+/** Where the program keeps data, the seller's settings and the MPData key. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";

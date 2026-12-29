@@ -74,7 +74,7 @@ export function estimateStores(ctx: AgentContext, inputs: StoreInput[], checkEve
       const { info, url, limit } = readInput(input);
       const check = perCheck({ platform: info.name, limit }, ctx);
       added.set(url, check);
-      return { url, text: `${info.label}, до ${count(limit, "товара", "товаров", "товаров")}: первая проверка возьмёт около ${credits(check + 1)} mpdata, следующие около ${check}.` };
+      return { url, text: `${info.label}, до ${count(limit, "товара", "товаров", "товаров")}: первая проверка возьмёт около ${credits(check + 1)} MPData, следующие около ${check}.` };
     } catch (e) {
       return { url: input.url, error: e instanceof Error ? e.message : String(e) };
     }

@@ -185,7 +185,7 @@ describe("failures", () => {
 
   it.each([
     ["insufficient_credits", problem(402, "insufficient_credits", { credits_required: 5, credits_remaining: 1 }), /нужно 5, осталось 1/],
-    ["unauthorized", problem(401, "unauthorized"), /Ключ mpdata не подошёл/],
+    ["unauthorized", problem(401, "unauthorized"), /Ключ MPData не подошёл/],
     ["rate_limited", problem(429, "rate_limited", { retry_after_seconds: 60 }), /Слишком много запросов/],
     ["an empty store", () => listing([]), /пустой магазин/],
   ])("%s: keeps the products, records no events, says why", async (_name, answer, text) => {
@@ -247,8 +247,8 @@ describe("cost before the first check", () => {
 
   it("sums a month of all stores, without a request", () => {
     const e = estimateStores(ctx, [{ url: "ozon.ru/seller/50771", limit: 40 }, { url: "wildberries.ru/seller/1418867", limit: 40 }, { url: "shop.example" }]);
-    expect(plain(e.stores[0].text)).toContain("первая проверка возьмёт около 7 кредитов mpdata, следующие около 6");
-    expect(plain(e.stores[1].text)).toContain("первая проверка возьмёт около 2 кредитов mpdata, следующие около 1");
+    expect(plain(e.stores[0].text)).toContain("первая проверка возьмёт около 7 кредитов MPData, следующие около 6");
+    expect(plain(e.stores[1].text)).toContain("первая проверка возьмёт около 2 кредитов MPData, следующие около 1");
     expect(e.stores[2].error).toMatch(/не Ozon и не Wildberries/);
     expect(plain(e.total)).toContain("около 210 кредитов в месяц");
     expect(calls).toHaveLength(0);
