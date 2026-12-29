@@ -1,6 +1,6 @@
 {
   "name": "ozon-wb-shop-scout",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Разведчик магазинов: следит за конкурентами на Ozon и Wildberries и показывает, кто сменил цену, что закончилось и что появилось. Competitor price monitoring for Ozon and Wildberries.",
   "type": "module",
   "bin": {
