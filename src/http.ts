@@ -9,7 +9,7 @@ import { REPO_URL, VERSION } from "./version.js";
 
 const UTM = "utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout";
 export const KEY_URL = `https://app.mpdata.dev/keys?new=1&${UTM}`;
-const PRICING_URL = `https://mpdata.dev/pricing?${UTM}`;
+const PRICING_URL = `https://mpdata.dev/pricing/?${UTM}`;
 
 const USER_AGENT = `ozon-wb-shop-scout/${VERSION} (+${REPO_URL})`;
 /** The API reads several pages of a marketplace in one call and asks for 40 seconds. */
@@ -96,7 +96,7 @@ export class Fetcher {
   }
 }
 
-const NO_KEY = `Чтобы смотреть настоящие магазины, нужен ключ MPData: 1 000 кредитов в месяц бесплатно, без карты. Взять ключ: ${KEY_URL}`;
+const NO_KEY = `Чтобы смотреть настоящие магазины, нужен ключ. Данные даёт MPData. Есть бесплатный тариф, без карты. Взять ключ: ${KEY_URL}`;
 
 function explain(res: Response, body: any): string {
   switch (body?.code) {

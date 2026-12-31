@@ -1009,7 +1009,7 @@ $("#remove-store").onclick = async () => {
 
 // ------------------------------------------------------------------ adding a store
 const keyField = (o) => `<label class="field">Ключ MPData<input name="key" type="password" autocomplete="off" required></label>
-  <p class="k-note">Данные даёт наш сервис MPData. Бесплатно 1\u00a0000 кредитов в\u00a0месяц, без карты. <a href="${esc(o.keyUrl)}" target="_blank" rel="noopener">Взять ключ</a></p>`;
+  <p class="k-note">Данные даёт MPData. Есть бесплатный тариф, без карты. <a href="${esc(o.keyUrl)}" target="_blank" rel="noopener">Взять ключ</a></p>`;
 const saveKey = (key) => api("/api/key", { method: "POST", body: { key } });
 
 /** Two steps on purpose: first the cost, then the button that spends it. */

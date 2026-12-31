@@ -8,7 +8,6 @@ import { Fetcher } from "./http.js";
 import type { Store, StoreKind } from "./models.js";
 import { count } from "./text.js";
 
-export const FREE_CREDITS_A_MONTH = 1000;
 const MINUTES_A_MONTH = 30 * 24 * 60;
 
 export function makeContext(opts: { dbPath?: string; settings?: Settings; log?: (s: string) => void } = {}): AgentContext {
@@ -89,10 +88,17 @@ export function estimateStores(ctx: AgentContext, inputs: StoreInput[], checkEve
     total: [
       ...(added.size ? ["Если товаров в магазине меньше, меньше и расход."] : []),
       `Если проверять ${howOften(checkEvery)}, это около ${credits(monthly)} в месяц${watched.length && added.size ? " вместе с магазинами, за которыми вы уже следите" : ""}.`,
-      monthly > FREE_CREDITS_A_MONTH ? "Бесплатных 1 000 не хватит: смотрите меньше товаров или проверяйте реже." : "1 000 вы получите бесплатно.",
+      leftText(monthly, ctx.fetcher.remaining),
       `Если товары пропадут из списка, на сверку каждого магазина уйдёт ещё до ${ctx.settings.missingCheckLimit} за проверку.`,
     ].join(" "),
   };
+}
+
+/** Only the balance MPData reported can say whether it is enough. */
+function leftText(monthly: number, left: number | null): string {
+  if (left == null) return "Сколько кредитов у вас осталось, пока неизвестно.";
+  const now = `Сейчас на балансе ${count(left, "кредит", "кредита", "кредитов")}:`;
+  return monthly <= left ? `${now} на месяц проверок хватит.` : `${now} на месяц проверок не хватит, смотрите меньше товаров или проверяйте реже.`;
 }
 
 function howOften(minutes: number): string {

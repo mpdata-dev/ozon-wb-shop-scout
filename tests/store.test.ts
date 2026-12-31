@@ -233,7 +233,7 @@ describe("failures", () => {
 
   it("without a key says what the key gives and where to get it", async () => {
     ctx.fetcher = new Fetcher(0, () => null);
-    await expect(addStore(ctx, { url: "wildberries.ru/seller/1418867" })).rejects.toThrow(/1 000 кредитов в месяц бесплатно, без карты.*app\.mpdata\.dev/);
+    await expect(addStore(ctx, { url: "wildberries.ru/seller/1418867" })).rejects.toThrow(/Есть бесплатный тариф, без карты.*app\.mpdata\.dev/);
   });
 });
 
@@ -243,6 +243,18 @@ describe("cost before the first check", () => {
   // The numbers of https://mpdata.dev/docs/credits.md, the upper ones where it gives a range.
   it.each([["ozon.ru/seller/50771", 40, 6], ["ozon.ru/seller/50771", 100, 14], ["wildberries.ru/seller/1418867", 100, 2], ["wildberries.ru/seller/1418867", 500, 6]])("%s, %i products: %i credits", (url, limit, credits) => {
     expect(plain(estimateStores(ctx, [{ url, limit }]).stores[0].text)).toContain(`следующие около ${credits}.`);
+  });
+
+  // Ozon, 40 products once a day: about 180 credits in a month.
+  it.each([
+    [180, "Сейчас на балансе 180 кредитов: на месяц проверок хватит."],
+    [179, "на месяц проверок не хватит"],
+    [null, "Сколько кредитов у вас осталось, пока неизвестно."],
+  ])("balance %s: says only what it knows", (remaining, text) => {
+    ctx.fetcher.remaining = remaining;
+    const total = plain(estimateStores(ctx, [{ url: "ozon.ru/seller/50771", limit: 40 }]).total);
+    expect(total).toContain(text);
+    if (remaining == null) expect(total).not.toMatch(/хватит/);
   });
 
   it("sums a month of all stores, without a request", () => {
