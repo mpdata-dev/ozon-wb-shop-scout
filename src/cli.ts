@@ -13,7 +13,7 @@ import { KEY_URL } from "./http.js";
 import { api, claimLock, findRunningServer, listening } from "./instance.js";
 import type { Store } from "./models.js";
 import { startServer } from "./server.js";
-import { addStore, checkAllCredits, type Estimate, estimateStores, FREE_CREDITS_A_MONTH, makeContext, type StoreInput } from "./services.js";
+import { addStore, checkAllCredits, type Estimate, estimateStores, makeContext, type StoreInput } from "./services.js";
 import { count, money } from "./text.js";
 import { RUN, VERSION } from "./version.js";
 
@@ -243,7 +243,7 @@ async function main() {
       const stores = makeContext({ settings }).db.stores().length;
       console.log(BANNER + "\n");
       console.log(`${ok(major >= 18)} Node ${process.versions.node}`);
-      console.log(`${ok(!!loadKey())} Ключ MPData ${loadKey() ? "сохранён, подходит ли он, покажет первая проверка" : `не найден. 1 000 кредитов в месяц бесплатно, без карты: ${KEY_URL}`}`);
+      console.log(`${ok(!!loadKey())} Ключ MPData ${loadKey() ? "сохранён, подходит ли он, покажет первая проверка" : `не найден. Данные даёт MPData. Есть бесплатный тариф, без карты.\n  Взять ключ: ${KEY_URL}`}`);
       console.log(`${ok(cli)} Claude Code ${cli ? "найден" : "не найден. Без него сводка простая, по правилам: https://claude.com/claude-code"}`);
       console.log(`${ok(true)} Сводку пишет: ${new Brain(settings).describe()}`);
       console.log(`${ok(true)} Папка с данными: ${scoutHome()}`);
@@ -300,14 +300,19 @@ async function config(settings: Settings, pairs: string[], agreed: boolean) {
     }
   }
   const ctx = makeContext({ settings });
-  if (settings.storeCheckEvery !== checkedEvery && ctx.db.stores().length) {
-    const { total, monthly } = estimateStores(ctx, []);
-    console.log(total);
-    if (monthly > FREE_CREDITS_A_MONTH && !agreed && !(await confirm("Сохранить?"))) return console.log("Оставили как было.");
-  }
+  if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, checkedEvery, async () => agreed || confirm("Сохранить?")))) return console.log("Оставили как было.");
   console.log(`${c.green("✓")} Сохранили ${saveSettings(settings)}`);
   if (await findRunningServer()) console.log(c.amber("  Программа уже работает: перезапустите её, чтобы настройки подействовали."));
 }
+
+/** Says what the new check interval costs; checking more often than before also needs a "yes". */
+async function agreeToSchedule(ctx: AgentContext, previous: number, agree: () => Promise<boolean>): Promise<boolean> {
+  if (!ctx.db.stores().length) return true;
+  console.log(estimateStores(ctx, []).total);
+  return ctx.settings.storeCheckEvery > previous || agree();
+}
+
+const isYes = (answer: string) => ["да", "д", "y", "yes"].includes(answer.trim().toLowerCase());
 
 async function refuseIfRunning() {
   const live = await findRunningServer();
@@ -317,32 +322,37 @@ async function refuseIfRunning() {
 async function confirm(question: string): Promise<boolean> {
   if (!process.stdin.isTTY) throw new Error("Если расход подходит, повторите команду с --yes.");
   const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const answer = (await rl.question(`${question} (да/нет): `)).trim().toLowerCase();
+  const answer = await rl.question(`${question} (да/нет): `);
   rl.close();
-  return ["да", "д", "y", "yes"].includes(answer);
+  return isYes(answer);
 }
 
 async function setup(settings: Settings) {
   await refuseIfRunning();
   if (!loadKey()) {
-    throw new Error(`Нужен ключ MPData: 1 000 кредитов в месяц бесплатно, без карты.\n  1. Создайте ключ: ${KEY_URL}\n  2. Запустите ${RUN} run и вставьте его в панели или задайте переменную MPDATA_API_KEY.`);
+    throw new Error(`Нужен ключ. Данные даёт MPData. Есть бесплатный тариф, без карты.\n  1. Создайте ключ: ${KEY_URL}\n  2. Запустите ${RUN} run и вставьте его в панели или задайте переменную MPDATA_API_KEY.`);
   }
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   const ask = async (q: string, def = "") => (await rl.question(`${q}${def ? c.dim(` (${def})`) : ""}: `)).trim() || def;
   console.log(`${BANNER}\n\nОтветьте на пару вопросов. Enter оставит то, что в скобках.\n`);
   settings.niche = await ask("Что вы продаёте или хотите продавать?", settings.niche);
-  const hours = Number(await ask("Раз в сколько часов проверять магазины?", String(settings.storeCheckEvery / 60)));
-  if (hours >= 1) settings.storeCheckEvery = hours * 60;
-  saveSettings(settings);
+  const checkedEvery = settings.storeCheckEvery;
+  const hours = Number(await ask("Раз в сколько часов проверять магазины?", String(checkedEvery / 60)));
+  if (hours >= 1 && Number.isFinite(hours * 60)) settings.storeCheckEvery = hours * 60;
 
   const ctx: AgentContext = makeContext({ settings });
+  if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, checkedEvery, async () => isYes(await ask("Сохранить? да/нет"))))) {
+    settings.storeCheckEvery = checkedEvery;
+    console.log("Частоту оставили как было.");
+  }
+  saveSettings(settings);
   console.log(`\n${c.bold("Магазины конкурентов")} ${c.dim("(по одной ссылке, пустая строка — закончить)")}`);
   for (;;) {
     const url = await ask("  ссылка на магазин");
     if (!url) break;
     try {
       printEstimate(estimateStores(ctx, [{ url }]));
-      if (!["да", "д", "y", "yes"].includes((await ask("  Следить? да/нет")).toLowerCase())) continue;
+      if (!isYes(await ask("  Следить? да/нет"))) continue;
       const s = await addStore(ctx, { url });
       console.log(`  ${c.green("✓")} ${s.name}`);
     } catch (e) {
