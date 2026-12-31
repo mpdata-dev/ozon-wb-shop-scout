@@ -7,7 +7,7 @@
 import { loadKey } from "./config.js";
 import { REPO_URL, VERSION } from "./version.js";
 
-const UTM = "utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout";
+const UTM = "utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wb-shop-scout";
 export const KEY_URL = `https://app.mpdata.dev/keys?new=1&${UTM}`;
 const PRICING_URL = `https://mpdata.dev/pricing/?${UTM}`;
 
