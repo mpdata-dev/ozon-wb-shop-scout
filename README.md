@@ -86,7 +86,7 @@ npx ozon-wb-shop-scout run
 </picture>
 </p>
 
-Настройка откроется в браузере и попросит ключ. Данные даёт MPData. Есть бесплатный тариф, без карты. [Взять ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=readme&utm_content=ozon-wb-shop-scout).
+Настройка откроется в браузере и попросит ключ. Данные даёт MPData. Есть бесплатный тариф, без карты. [Взять ключ](https://app.mpdata.dev/keys?new=1&utm_source=github&utm_medium=referral&utm_campaign=readme&utm_content=ozon-wb-shop-scout).
 
 Разведчик проверяет магазины раз в день, пока открыто окно терминала. На Ozon смотрит первые 100 товаров магазина, на Wildberries первые 500, число можно поменять.
 
