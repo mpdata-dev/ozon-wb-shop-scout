@@ -82,7 +82,7 @@ npx ozon-wb-shop-scout run
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/steps-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/steps-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/steps-dark.svg">
-  <img src="assets/steps-light.svg" width="100%" alt="Три шага. Вставьте ссылку на магазин. Скажите «да». Смотрите новости: их покажет следующая проверка.">
+  <img src="assets/steps-light.svg" width="100%" alt="Три шага. Вставьте ссылку на магазин. Скажите «да»: программа начнёт следить. Смотрите новости: их покажет следующая проверка.">
 </picture>
 </p>
 
