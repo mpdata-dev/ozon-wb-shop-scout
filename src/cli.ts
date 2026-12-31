@@ -300,16 +300,16 @@ async function config(settings: Settings, pairs: string[], agreed: boolean) {
     }
   }
   const ctx = makeContext({ settings });
-  if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, async () => agreed || confirm("Сохранить?")))) return console.log("Оставили как было.");
+  if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, checkedEvery, async () => agreed || confirm("Сохранить?")))) return console.log("Оставили как было.");
   console.log(`${c.green("✓")} Сохранили ${saveSettings(settings)}`);
   if (await findRunningServer()) console.log(c.amber("  Программа уже работает: перезапустите её, чтобы настройки подействовали."));
 }
 
-/** A new check interval is new regular spending. This process has not asked MPData, so it does not know the balance. */
-async function agreeToSchedule(ctx: AgentContext, agree: () => Promise<boolean>): Promise<boolean> {
+/** Says what the new check interval costs; checking more often than before also needs a "yes". */
+async function agreeToSchedule(ctx: AgentContext, previous: number, agree: () => Promise<boolean>): Promise<boolean> {
   if (!ctx.db.stores().length) return true;
   console.log(estimateStores(ctx, []).total);
-  return agree();
+  return ctx.settings.storeCheckEvery > previous || agree();
 }
 
 const isYes = (answer: string) => ["да", "д", "y", "yes"].includes(answer.trim().toLowerCase());
@@ -341,7 +341,7 @@ async function setup(settings: Settings) {
   if (hours >= 1) settings.storeCheckEvery = hours * 60;
 
   const ctx: AgentContext = makeContext({ settings });
-  if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, async () => isYes(await ask("Сохранить? да/нет"))))) {
+  if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, checkedEvery, async () => isYes(await ask("Сохранить? да/нет"))))) {
     settings.storeCheckEvery = checkedEvery;
     console.log("Частоту оставили как было.");
   }

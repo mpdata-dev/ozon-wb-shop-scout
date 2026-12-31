@@ -245,16 +245,11 @@ describe("cost before the first check", () => {
     expect(plain(estimateStores(ctx, [{ url, limit }]).stores[0].text)).toContain(`следующие около ${credits}.`);
   });
 
-  // Ozon, 40 products once a day: about 180 credits in a month.
-  it.each([
-    [180, "Сейчас на балансе 180 кредитов: на месяц проверок хватит."],
-    [179, "на месяц проверок не хватит"],
-    [null, "Сколько кредитов у вас осталось, пока неизвестно."],
-  ])("balance %s: says only what it knows", (remaining, text) => {
-    ctx.fetcher.remaining = remaining;
-    const total = plain(estimateStores(ctx, [{ url: "ozon.ru/seller/50771", limit: 40 }]).total);
-    expect(total).toContain(text);
-    if (remaining == null) expect(total).not.toMatch(/хватит/);
+  // Ozon, 40 products: 6 a check, one more request for the name of a new store.
+  it.each([[1440, 181], [10080, 31]])("every %i minutes: whole checks of 30 days, the first included", (every, monthly) => {
+    const e = estimateStores(ctx, [{ url: "ozon.ru/seller/50771", limit: 40 }], every);
+    expect(e.monthly).toBe(monthly);
+    expect(plain(e.total)).not.toMatch(/хватит|баланс/);
   });
 
   it("sums a month of all stores, without a request", () => {
@@ -262,7 +257,7 @@ describe("cost before the first check", () => {
     expect(plain(e.stores[0].text)).toContain("первая проверка возьмёт около 7 кредитов MPData, следующие около 6");
     expect(plain(e.stores[1].text)).toContain("первая проверка возьмёт около 2 кредитов MPData, следующие около 1");
     expect(e.stores[2].error).toMatch(/не Ozon и не Wildberries/);
-    expect(plain(e.total)).toContain("около 210 кредитов в месяц");
+    expect(plain(e.total)).toContain("около 212 кредитов в месяц");
     expect(calls).toHaveLength(0);
   });
 });

@@ -20,6 +20,14 @@ describe("without a terminal and without --yes", () => {
     expect(existsSync(join(home, "config.json"))).toBe(false);
   });
 
+  it("saves rarer checks without asking", () => {
+    const home = mkdtempSync(join(tmpdir(), "scout-cli-"));
+    new Db(join(home, "data.json")).addStore("Магазин", "https://www.ozon.ru/seller/50771/", "ozon", "competitor", 40);
+    const r = run(home, "config", "storeCheckEvery=2880");
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain("в месяц");
+  });
+
   it("does not add a store to the schedule or call the API", () => {
     const home = mkdtempSync(join(tmpdir(), "scout-cli-"));
     const r = run(home, "add-store", "ozon.ru/seller/50771");

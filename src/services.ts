@@ -81,24 +81,19 @@ export function estimateStores(ctx: AgentContext, inputs: StoreInput[], checkEve
 
   const watched = ctx.db.stores().filter((s) => !added.has(s.url));
   const oneRound = [...added.values(), ...watched.map((s) => perCheck(s, ctx))].reduce((a, b) => a + b, 0);
-  const monthly = Math.ceil((oneRound * MINUTES_A_MONTH) / checkEvery);
+  // Whole checks of the next 30 days, the first one today; a new store also costs one request for its name.
+  const known = new Set(ctx.db.stores().map((s) => s.url));
+  const names = [...added.keys()].filter((url) => !known.has(url)).length;
+  const monthly = oneRound * Math.ceil(MINUTES_A_MONTH / checkEvery) + names;
   return {
     stores,
     monthly,
     total: [
       ...(added.size ? ["Если товаров в магазине меньше, меньше и расход."] : []),
       `Если проверять ${howOften(checkEvery)}, это около ${credits(monthly)} в месяц${watched.length && added.size ? " вместе с магазинами, за которыми вы уже следите" : ""}.`,
-      leftText(monthly, ctx.fetcher.remaining),
       `Если товары пропадут из списка, на сверку каждого магазина уйдёт ещё до ${ctx.settings.missingCheckLimit} за проверку.`,
     ].join(" "),
   };
-}
-
-/** Only the balance MPData reported can say whether it is enough. */
-function leftText(monthly: number, left: number | null): string {
-  if (left == null) return "Сколько кредитов у вас осталось, пока неизвестно.";
-  const now = `Сейчас на балансе ${count(left, "кредит", "кредита", "кредитов")}:`;
-  return monthly <= left ? `${now} на месяц проверок хватит.` : `${now} на месяц проверок не хватит, смотрите меньше товаров или проверяйте реже.`;
 }
 
 function howOften(minutes: number): string {
