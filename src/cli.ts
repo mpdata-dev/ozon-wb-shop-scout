@@ -338,7 +338,7 @@ async function setup(settings: Settings) {
   settings.niche = await ask("Что вы продаёте или хотите продавать?", settings.niche);
   const checkedEvery = settings.storeCheckEvery;
   const hours = Number(await ask("Раз в сколько часов проверять магазины?", String(checkedEvery / 60)));
-  if (hours >= 1) settings.storeCheckEvery = hours * 60;
+  if (hours >= 1 && Number.isFinite(hours * 60)) settings.storeCheckEvery = hours * 60;
 
   const ctx: AgentContext = makeContext({ settings });
   if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, checkedEvery, async () => isYes(await ask("Сохранить? да/нет"))))) {

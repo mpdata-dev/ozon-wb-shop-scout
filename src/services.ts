@@ -67,33 +67,44 @@ const credits = (n: number) => count(n, "кредита", "кредитов", "�
 
 /** What watching these stores will cost, said before anything is spent. Makes no request. */
 export function estimateStores(ctx: AgentContext, inputs: StoreInput[], checkEvery = ctx.settings.storeCheckEvery): Estimate {
-  const added = new Map<string, number>();
+  const saved = new Map(ctx.db.stores().map((s) => [s.url, s]));
+  /** Stores of this estimate: credits of one check, and the request for the name `addStore` will make. */
+  const added = new Map<string, { check: number; name: number }>();
   const stores = inputs.map((input) => {
     try {
       const { info, url, limit } = readInput(input);
       const check = perCheck({ platform: info.name, limit }, ctx);
-      added.set(url, check);
-      return { url, text: `${info.label}, до ${count(limit, "товара", "товаров", "товаров")}: первая проверка возьмёт около ${credits(check + 1)} MPData, следующие около ${check}.` };
+      const name = added.get(url)?.name ?? (input.name || saved.has(url) ? 0 : 1);
+      added.set(url, { check, name });
+      return { url, text: `${info.label}, до ${count(limit, "товара", "товаров", "товаров")}: первая проверка возьмёт около ${credits(check + name)} MPData, следующие около ${check}.` };
     } catch (e) {
       return { url: input.url, error: e instanceof Error ? e.message : String(e) };
     }
   });
 
-  const watched = ctx.db.stores().filter((s) => !added.has(s.url));
-  const oneRound = [...added.values(), ...watched.map((s) => perCheck(s, ctx))].reduce((a, b) => a + b, 0);
-  // Whole checks of the next 30 days, the first one today; a new store also costs one request for its name.
-  const known = new Set(ctx.db.stores().map((s) => s.url));
-  const names = [...added.keys()].filter((url) => !known.has(url)).length;
-  const monthly = oneRound * Math.ceil(MINUTES_A_MONTH / checkEvery) + names;
+  const watched = [...saved.values()].filter((s) => !added.has(s.url));
+  const planned = [
+    ...[...added].map(([url, a]) => ({ ...a, lastChecked: saved.get(url)?.lastChecked })),
+    ...watched.map((s) => ({ check: perCheck(s, ctx), name: 0, lastChecked: s.lastChecked })),
+  ];
+  const oneRound = planned.reduce((sum, s) => sum + s.check, 0);
+  const monthly = planned.reduce((sum, s) => sum + s.check * checksInAMonth(s.lastChecked, checkEvery) + s.name, 0);
   return {
     stores,
     monthly,
     total: [
       ...(added.size ? ["Если товаров в магазине меньше, меньше и расход."] : []),
+      `Одна проверка всех магазинов это около ${credits(oneRound)}.`,
       `Если проверять ${howOften(checkEvery)}, это около ${credits(monthly)} в месяц${watched.length && added.size ? " вместе с магазинами, за которыми вы уже следите" : ""}.`,
       `Если товары пропадут из списка, на сверку каждого магазина уйдёт ещё до ${ctx.settings.missingCheckLimit} за проверку.`,
     ].join(" "),
   };
+}
+
+/** Whole checks of the next 30 days. As the planner: a store is due one interval after its last check, or right away. */
+function checksInAMonth(lastChecked: Store["lastChecked"], every: number): number {
+  const wait = lastChecked ? Math.max(0, every - (Date.now() - Date.parse(lastChecked)) / 60_000) : 0;
+  return Math.max(0, Math.ceil((MINUTES_A_MONTH - wait) / every));
 }
 
 function howOften(minutes: number): string {

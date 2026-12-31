@@ -26,6 +26,7 @@ describe("without a terminal and without --yes", () => {
     const r = run(home, "config", "storeCheckEvery=2880");
     expect(r.status).toBe(0);
     expect(r.stdout).toContain("в месяц");
+    expect(JSON.parse(readFileSync(join(home, "config.json"), "utf8")).storeCheckEvery).toBe(2880);
   });
 
   it("does not add a store to the schedule or call the API", () => {
