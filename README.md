@@ -82,7 +82,7 @@ npx ozon-wb-shop-scout run
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/steps-phone-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/steps-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/steps-dark.svg">
-  <img src="assets/steps-light.svg" width="100%" alt="Три шага. Вставьте ссылку на магазин. Скажите «да»: сначала программа назовёт расход и подождёт. Смотрите новости: их покажет следующая проверка.">
+  <img src="assets/steps-light.svg" width="100%" alt="Три шага. Вставьте ссылку на магазин. Скажите «да». Смотрите новости: их покажет следующая проверка.">
 </picture>
 </p>
 
@@ -133,7 +133,7 @@ npx ozon-wb-shop-scout run
 demo                                 Пример без ключа
 run                                  Панель и проверки по расписанию, http://localhost:5555
 setup                                Настройка в терминале
-add-store <ссылка> [--limit 100]     Следить за магазином, сначала покажет расход
+add-store <ссылка> [--limit 100]     Следить за магазином
 stores | remove-store <номер>        Список магазинов | больше не следить
 check | scout | brief                Проверить сейчас | найти идеи | написать сводку
 config niche="товары для кошек" storeCheckEvery=2880
