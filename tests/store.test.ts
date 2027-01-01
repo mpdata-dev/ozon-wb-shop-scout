@@ -13,7 +13,7 @@ import { DEFAULT_SETTINGS } from "../src/config.js";
 import { Db } from "../src/db.js";
 import { Fetcher } from "../src/http.js";
 import type { Store } from "../src/models.js";
-import { addStore, estimateStores } from "../src/services.js";
+import { addStore } from "../src/services.js";
 
 const fixture = (name: string) => JSON.parse(readFileSync(join(__dirname, "fixtures", name), "utf8"));
 
@@ -94,6 +94,16 @@ describe.each([
   });
 });
 
+describe("two programs with one data file", () => {
+  it("add different stores at the same time and both stay", async () => {
+    const other = { ...ctx, db: new Db(ctx.db.path) };
+    await Promise.all([addStore(ctx, { url: "wildberries.ru/seller/1418867" }), addStore(other, { url: "ozon.ru/seller/50771" })]);
+    const saved = new Db(ctx.db.path).stores();
+    expect(saved.map((s) => s.name).sort()).toEqual(["JOYCITY", "Tasty Coffee"]);
+    expect(new Set(saved.map((s) => s.id)).size).toBe(2);
+  });
+});
+
 describe("many products left a whole list at once", () => {
   it("looks them up in turns instead of giving up", async () => {
     const rows = Array.from({ length: 30 }, (_, i) => ({ ...fixture("wb_search.json").products[0], id: String(1000 + i) }));
@@ -154,11 +164,11 @@ describe("a store read in part", () => {
   const part = (some: any[]) => () => listing(some, { products_complete: false, incomplete_reason: "not_loaded", next_cursor: "more" });
 
   it("shows only what the last check read: no old prices, no lookups, no news", async () => {
-    const store = await addStore(ctx, { url: "wildberries.ru/seller/1418867", limit: 60 });
+    let store = await addStore(ctx, { url: "wildberries.ru/seller/1418867", limit: 60 });
     answers["/v1/wb/products"] = () => listing(rows);
     await runSpy(ctx, store);
 
-    await addStore(ctx, { url: store.url, limit: 20 });
+    store = await addStore(ctx, { url: store.url, limit: 20 });
     answers["/v1/wb/products"] = part(rows.slice(0, 20));
     const { summary } = await runSpy(ctx, store);
     expect(summary).toContain("это не весь магазин, смотрим первые 20");
@@ -184,7 +194,7 @@ describe("failures", () => {
   const problem = (status: number, code: string, extra = {}) => () => ({ status, body: { status, code, detail: "x", credits_charged: 0, ...extra } });
 
   it.each([
-    ["insufficient_credits", problem(402, "insufficient_credits", { credits_required: 5, credits_remaining: 1 }), /нужно 5, осталось 1/],
+    ["insufficient_credits", problem(402, "insufficient_credits"), /^Не хватает кредитов\. Докупить: https:\/\/app\.mpdata\.dev\/billing\?/],
     ["unauthorized", problem(401, "unauthorized"), /Ключ MPData не подошёл/],
     ["rate_limited", problem(429, "rate_limited", { retry_after_seconds: 60 }), /Слишком много запросов/],
     ["an empty store", () => listing([]), /пустой магазин/],
@@ -234,42 +244,5 @@ describe("failures", () => {
   it("without a key says what the key gives and where to get it", async () => {
     ctx.fetcher = new Fetcher(0, () => null);
     await expect(addStore(ctx, { url: "wildberries.ru/seller/1418867" })).rejects.toThrow(/Есть бесплатный тариф, без карты.*app\.mpdata\.dev/);
-  });
-});
-
-describe("cost before the first check", () => {
-  const plain = (text?: string) => text?.replace(/\s/g, " ");
-
-  // The numbers of https://mpdata.dev/docs/credits.md, the upper ones where it gives a range.
-  it.each([["ozon.ru/seller/50771", 40, 6], ["ozon.ru/seller/50771", 100, 14], ["wildberries.ru/seller/1418867", 100, 2], ["wildberries.ru/seller/1418867", 500, 6]])("%s, %i products: %i credits", (url, limit, credits) => {
-    expect(plain(estimateStores(ctx, [{ url, limit }]).stores[0].text)).toContain(`следующие около ${credits}.`);
-  });
-
-  // Ozon, 40 products: 6 a check, one more request for the name of a new store.
-  it.each([[1440, 181], [10080, 31]])("every %i minutes: whole checks of 30 days, the first included", (every, monthly) => {
-    expect(estimateStores(ctx, [{ url: "ozon.ru/seller/50771", limit: 40 }], every).monthly).toBe(monthly);
-  });
-
-  it("asks for no name the seller gave", () => {
-    const e = estimateStores(ctx, [{ url: "ozon.ru/seller/50771", limit: 40, name: "Магазин" }]);
-    expect(plain(e.stores[0].text)).toContain("первая проверка возьмёт около 6 кредитов");
-    expect(e.monthly).toBe(180);
-  });
-
-  it("counts a watched store from its last check", () => {
-    const { id } = ctx.db.addStore("Магазин", "https://www.ozon.ru/seller/50771/", "ozon", "competitor", 40);
-    ctx.db.updateStore(id, { lastChecked: new Date(Date.now() - 3600_000).toISOString() });
-    // Checked an hour ago, then weekly: four checks of 6 in the next 30 days.
-    expect(estimateStores(ctx, [], 10080).monthly).toBe(24);
-    expect(estimateStores(ctx, [{ url: "ozon.ru/seller/50771", limit: 40 }], 10080).monthly).toBe(24);
-  });
-
-  it("sums a month of all stores, without a request", () => {
-    const e = estimateStores(ctx, [{ url: "ozon.ru/seller/50771", limit: 40 }, { url: "wildberries.ru/seller/1418867", limit: 40 }, { url: "shop.example" }]);
-    expect(plain(e.stores[0].text)).toContain("первая проверка возьмёт около 7 кредитов MPData, следующие около 6");
-    expect(plain(e.stores[1].text)).toContain("первая проверка возьмёт около 2 кредитов MPData, следующие около 1");
-    expect(e.stores[2].error).toMatch(/не Ozon и не Wildberries/);
-    expect(plain(e.total)).toContain("около 212 кредитов в месяц");
-    expect(calls).toHaveLength(0);
   });
 });

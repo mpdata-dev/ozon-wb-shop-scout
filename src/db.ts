@@ -63,7 +63,16 @@ export class Db {
 
   constructor(path?: string) {
     this.path = path ?? join(scoutHome(), "data.json");
-    this.d = existsSync(this.path) ? { ...empty(), ...JSON.parse(readFileSync(this.path, "utf8")) } : empty();
+    this.d = this.read();
+  }
+
+  private read(): Data {
+    return existsSync(this.path) ? { ...empty(), ...JSON.parse(readFileSync(this.path, "utf8")) } : empty();
+  }
+
+  /** Takes what another process has saved. Changes that are not saved are lost. */
+  reload(): void {
+    this.d = this.read();
   }
 
   save(): void {

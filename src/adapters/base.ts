@@ -2,7 +2,7 @@
  * The adapter contract. One adapter = one marketplace.
  *
  * Both marketplaces answer through the same MPData API, so the calls live here.
- * An adapter owns what differs: links, the price it compares and what a credit buys.
+ * An adapter owns what differs: links and the price it compares.
  */
 import type { Fetcher } from "../http.js";
 import type { PriceFor, ProductSnapshot } from "../models.js";
@@ -16,8 +16,6 @@ export interface AdapterInfo {
   name: "ozon" | "wb";
   /** Human label shown in the dashboard. */
   label: string;
-  /** About how many products of a list one credit pays for: less than a full page, as some pages come short. */
-  productsPerCredit: number;
   /** How many products of a store to watch unless told otherwise. */
   defaultLimit: number;
   /** The list of a store ends here: the marketplace shows no more. */

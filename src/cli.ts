@@ -3,7 +3,6 @@
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 import { runBrief } from "./agents/brief.js";
-import type { AgentContext } from "./agents/context.js";
 import { cycle } from "./agents/planner.js";
 import { runScout } from "./agents/scout.js";
 import { Brain, hasClaudeCli } from "./brain.js";
@@ -13,7 +12,7 @@ import { KEY_URL } from "./http.js";
 import { api, claimLock, findRunningServer, listening } from "./instance.js";
 import type { Store } from "./models.js";
 import { startServer } from "./server.js";
-import { addStore, checkAllCredits, type Estimate, estimateStores, makeContext, type StoreInput } from "./services.js";
+import { addStore, makeContext, type StoreInput } from "./services.js";
 import { count, money } from "./text.js";
 import { RUN, VERSION } from "./version.js";
 
@@ -38,9 +37,9 @@ ${c.bold("С чего начать")}
   setup                        Настройка по шагам в терминале
 
 ${c.bold("Магазины")}
-  add-store <ссылка> [--limit N] [--name Имя] [--own] [--yes]
-                               Следить за магазином. Сначала покажет расход кредитов и спросит согласие
-                               --limit  сколько товаров смотреть, --own  это ваш магазин, --yes  не спрашивать
+  add-store <ссылка> [--limit N] [--name Имя] [--own]
+                               Следить за магазином
+                               --limit  сколько товаров смотреть, --own  это ваш магазин
   stores                       Список магазинов
   remove-store <номер>         Больше не следить
 
@@ -51,7 +50,7 @@ ${c.bold("Проверки")}
   dashboard                    Открыть панель без проверок
 
 ${c.bold("Прочее")}
-  config [ключ=значение ...]   Показать или поменять настройки (--yes  не спрашивать о расходе)
+  config [ключ=значение ...]   Показать или поменять настройки
   doctor                       Всё ли готово к работе
   help                         Этот список
 
@@ -60,6 +59,7 @@ ${c.bold("Прочее")}
 
 type Flags = Record<string, string | boolean>;
 
+/** Options without a value. "yes" does nothing: old commands pass it, and it must not take the link for its value. */
 const SWITCHES = new Set(["own", "yes", "no-open"]);
 
 function parse(argv: string[]): { cmd: string; args: string[]; flags: Flags } {
@@ -125,10 +125,7 @@ async function main() {
       if (!args[0]) throw new Error("Нужна ссылка на магазин: add-store <ссылка> [--limit N]");
       const input: StoreInput = { url: args[0], name: flags.name as string | undefined, kind: flags.own ? "own" : "competitor", limit: num(flags.limit) };
       const live = await findRunningServer();
-      const ctx = makeContext({ settings });
-      printEstimate(live ? await api(live.url, "/api/estimate", { stores: [input] }) : estimateStores(ctx, [input]));
-      if (!flags.yes && !(await confirm("Следить за этим магазином?"))) return console.log("Магазин не добавили, кредиты не потрачены.");
-      const s: Store = live ? await api(live.url, "/api/stores", input) : await addStore(ctx, input);
+      const s: Store = live ? await api(live.url, "/api/stores", input) : await addStore(makeContext({ settings }), input);
       console.log(`${c.green("✓")} Следим за магазином ${c.bold(s.name)} ${c.dim(s.url)}`);
       console.log(c.dim("  Первая проверка запомнит товары, изменения покажут следующие."));
       return;
@@ -170,7 +167,7 @@ async function main() {
       }
       const ctx = makeContext({ settings });
       if (!ctx.db.stores().length) throw new Error("Проверять нечего. Сначала добавьте магазин: add-store <ссылка>");
-      console.log(`${BANNER}\n${c.dim(`Сводку пишет: ${ctx.brain.describe()}. Проверка возьмёт около ${count(checkAllCredits(ctx), "кредита", "кредитов", "кредитов")} MPData`)}\n`);
+      console.log(`${BANNER}\n${c.dim(`Сводку пишет: ${ctx.brain.describe()}`)}\n`);
       await cycle(ctx, true);
       return reportCheck(ctx.db.stores().filter((s) => s.lastError).length, "причины выше", `Изменения смотрите в панели: ${RUN} run`);
     }
@@ -234,7 +231,7 @@ async function main() {
     }
 
     case "config":
-      return config(settings, args, !!flags.yes);
+      return config(settings, args);
 
     case "doctor": {
       const major = Number(process.versions.node.split(".")[0]);
@@ -268,19 +265,13 @@ async function main() {
   }
 }
 
-function printEstimate({ stores: [store], total }: Estimate) {
-  if (store.error) throw new Error(store.error);
-  console.log(`${store.text}\n${total}`);
-}
-
 function reportCheck(failed: number, reasons: string, next: string) {
   if (failed) throw new Error(`Не удалось проверить ${count(failed, "магазин", "магазина", "магазинов")}, ${reasons}`);
   console.log(`\n${c.green("✓")} Готово. ${next}`);
 }
 
-async function config(settings: Settings, pairs: string[], agreed: boolean) {
+async function config(settings: Settings, pairs: string[]) {
   if (!pairs.length) return console.log(JSON.stringify(settings, null, 2));
-  const checkedEvery = settings.storeCheckEvery;
   for (const pair of pairs) {
     const [k, v] = pair.split("=", 2);
     if (!(k in DEFAULT_SETTINGS)) throw new Error(`Нет такой настройки: ${k}`);
@@ -290,7 +281,7 @@ async function config(settings: Settings, pairs: string[], agreed: boolean) {
       const n = Number(v.replace(",", "."));
       if (!Number.isFinite(n) || n < 0) throw new Error(`${k}: нужно число не меньше нуля`);
       if (k === "storeCheckEvery" && n < MIN_CHECK_MINUTES) {
-        throw new Error(`${k} задают в минутах, не меньше ${MIN_CHECK_MINUTES}. Раз в день — это 1440. Каждая проверка тратит кредиты.`);
+        throw new Error(`${k} задают в минутах, не меньше ${MIN_CHECK_MINUTES}. Раз в день это 1440.`);
       }
       (settings as any)[k] = n;
     } else if (k === "brain" && !["auto", "claude-code", "api", "off"].includes(v)) {
@@ -299,32 +290,13 @@ async function config(settings: Settings, pairs: string[], agreed: boolean) {
       (settings as any)[k] = v;
     }
   }
-  const ctx = makeContext({ settings });
-  if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, checkedEvery, async () => agreed || confirm("Сохранить?")))) return console.log("Оставили как было.");
   console.log(`${c.green("✓")} Сохранили ${saveSettings(settings)}`);
   if (await findRunningServer()) console.log(c.amber("  Программа уже работает: перезапустите её, чтобы настройки подействовали."));
 }
 
-/** Says what the new check interval costs; checking more often than before also needs a "yes". */
-async function agreeToSchedule(ctx: AgentContext, previous: number, agree: () => Promise<boolean>): Promise<boolean> {
-  if (!ctx.db.stores().length) return true;
-  console.log(estimateStores(ctx, []).total);
-  return ctx.settings.storeCheckEvery > previous || agree();
-}
-
-const isYes = (answer: string) => ["да", "д", "y", "yes"].includes(answer.trim().toLowerCase());
-
 async function refuseIfRunning() {
   const live = await findRunningServer();
   if (live) throw new Error(`Программа уже работает: ${live.url}. Сделайте это в панели или закройте её и повторите команду.`);
-}
-
-async function confirm(question: string): Promise<boolean> {
-  if (!process.stdin.isTTY) throw new Error("Если расход подходит, повторите команду с --yes.");
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const answer = await rl.question(`${question} (да/нет): `);
-  rl.close();
-  return isYes(answer);
 }
 
 async function setup(settings: Settings) {
@@ -336,23 +308,16 @@ async function setup(settings: Settings) {
   const ask = async (q: string, def = "") => (await rl.question(`${q}${def ? c.dim(` (${def})`) : ""}: `)).trim() || def;
   console.log(`${BANNER}\n\nОтветьте на пару вопросов. Enter оставит то, что в скобках.\n`);
   settings.niche = await ask("Что вы продаёте или хотите продавать?", settings.niche);
-  const checkedEvery = settings.storeCheckEvery;
-  const hours = Number(await ask("Раз в сколько часов проверять магазины?", String(checkedEvery / 60)));
+  const hours = Number(await ask("Раз в сколько часов проверять магазины?", String(settings.storeCheckEvery / 60)));
   if (hours >= 1 && Number.isFinite(hours * 60)) settings.storeCheckEvery = hours * 60;
-
-  const ctx: AgentContext = makeContext({ settings });
-  if (settings.storeCheckEvery !== checkedEvery && !(await agreeToSchedule(ctx, checkedEvery, async () => isYes(await ask("Сохранить? да/нет"))))) {
-    settings.storeCheckEvery = checkedEvery;
-    console.log("Частоту оставили как было.");
-  }
   saveSettings(settings);
+
+  const ctx = makeContext({ settings });
   console.log(`\n${c.bold("Магазины конкурентов")} ${c.dim("(по одной ссылке, пустая строка — закончить)")}`);
   for (;;) {
     const url = await ask("  ссылка на магазин");
     if (!url) break;
     try {
-      printEstimate(estimateStores(ctx, [{ url }]));
-      if (!isYes(await ask("  Следить? да/нет"))) continue;
       const s = await addStore(ctx, { url });
       console.log(`  ${c.green("✓")} ${s.name}`);
     } catch (e) {

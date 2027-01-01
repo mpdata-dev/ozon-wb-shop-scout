@@ -41,7 +41,7 @@ function call(method: string, path: string, headers: Record<string, string>, bod
 const post = async (path: string, body: unknown) => (await fetch(`http://127.0.0.1:${PORT}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
 
 describe("the first check", () => {
-  it("starts once, right after the seller agreed to its cost", async () => {
+  it("starts once, right after the store is added", async () => {
     const calls: string[] = [];
     ctx.fetcher.json = async (path: string) => {
       calls.push(path);
@@ -52,6 +52,19 @@ describe("the first check", () => {
     while (isRunning()) await new Promise((r) => setTimeout(r, 5));
     await cycle(ctx);
     expect(calls).toEqual(["/v1/wb/sellers/1418867", "/v1/wb/products"]);
+  });
+});
+
+describe("the check of a link before the key is asked for", () => {
+  it.each([
+    [{ url: "wildberries.ru/seller/1418867", limit: 6000 }, { ok: true }],
+    [{ url: "wildberries.ru/seller/1418867", limit: 7000 }, { error: "Сколько товаров смотреть: целое число от 1 до 6000." }],
+    [{ url: "ozon.ru/product/123456" }, { error: expect.stringContaining("нет номера продавца") }],
+  ])("%j", async (input, answer) => {
+    const before = ctx.db.stores().length;
+    ctx.fetcher.json = async () => { throw new Error("MPData was called"); };
+    expect(await post("/api/stores/validate", input)).toEqual(answer);
+    expect(ctx.db.stores()).toHaveLength(before);
   });
 });
 

@@ -15,7 +15,6 @@ export function snapshotFromOzon(row: ApiProduct): ProductSnapshot {
 export const ozonInfo: AdapterInfo = {
   name: "ozon",
   label: "Ozon",
-  productsPerCredit: 7.5,
   defaultLimit: 100,
   maxLimit: 9500,
   matches: (host) => /(^|\.)ozon\.[a-z]+$/.test(host),

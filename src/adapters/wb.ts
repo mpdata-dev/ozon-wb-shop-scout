@@ -15,7 +15,6 @@ export function snapshotFromWb(row: ApiProduct): ProductSnapshot {
 export const wbInfo: AdapterInfo = {
   name: "wb",
   label: "Wildberries",
-  productsPerCredit: 90,
   defaultLimit: 500,
   maxLimit: 6000,
   matches: (host) => /(^|\.)(wildberries\.[a-z]+|wb\.ru)$/.test(host),
