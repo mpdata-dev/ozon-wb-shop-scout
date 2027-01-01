@@ -9,7 +9,7 @@ import { MIN_CHECK_MINUTES, saveKey, saveSettings } from "./config.js";
 import { KEY_URL } from "./http.js";
 import { minutesAgo } from "./db.js";
 import { EVENT_TYPES, type EventStatus, type EventType } from "./models.js";
-import { addStore, type StoreInput } from "./services.js";
+import { addStore, readInput, type StoreInput } from "./services.js";
 import { RUN, VERSION } from "./version.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -45,6 +45,7 @@ export function startServer(ctx: AgentContext, opts: ServerOptions) {
     }],
     ["GET", /^\/api\/stores$/, () => ctx.db.stores().map((s) => ({ ...s, ...ctx.db.storeStats(s.id) }))],
     ["POST", /^\/api\/stores$/, async (_m, body) => guardDemo(opts) ?? addAndCheck(ctx, body)],
+    ["POST", /^\/api\/stores\/validate$/, (_m, body) => guardDemo(opts) ?? (readInput(body), { ok: true })],
     ["POST", /^\/api\/key$/, (_m, body) => guardDemo(opts) ?? (saveKey(body.key), { ok: true })],
     ["DELETE", /^\/api\/stores\/(\d+)$/, (m) => guardDemo(opts) ?? (ctx.db.removeStore(Number(m[1])), { ok: true })],
     ["GET", /^\/api\/stores\/(\d+)\/products$/, (m) =>

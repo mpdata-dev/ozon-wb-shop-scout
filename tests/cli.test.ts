@@ -1,5 +1,5 @@
 /** A run without a terminal (cron, an agent) has nobody to answer a question. */
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
@@ -27,8 +27,10 @@ const interval = (home: string) => JSON.parse(readFileSync(join(home, "config.js
 async function run(home: string, args: string[], answers: [string, string][] = []) {
   const child = spawn(process.execPath, cli(args), { env: envFor(home) });
   let out = "";
+  let err = "";
   let seen = 0;
   if (!answers.length) child.stdin.end();
+  child.stderr.on("data", (chunk) => (err += chunk));
   child.stdout.on("data", (chunk) => {
     out += chunk;
     const [question, answer] = answers[0] ?? [];
@@ -39,11 +41,13 @@ async function run(home: string, args: string[], answers: [string, string][] = [
     child.stdin.write(`${answer}\n`);
   });
   const status = await new Promise((done) => child.on("close", done));
-  return { status, out };
+  return { status, out, err };
 }
 
+const WITH_AND_WITHOUT_YES = [{ options: [] }, { options: ["--yes"] }];
+
 describe("without a terminal", () => {
-  it.each([[[]], [["--yes"]]])("adds a store at once, with the options %j", async (options) => {
+  it.each(WITH_AND_WITHOUT_YES)("adds a store at once, with $options", async ({ options }) => {
     const home = newHome();
     const { status, out } = await run(home, ["add-store", ...options, "ozon.ru/seller/50771"]);
     expect(status).toBe(0);
@@ -52,7 +56,7 @@ describe("without a terminal", () => {
     expect(new Db(join(home, "data.json")).stores()).toHaveLength(1);
   });
 
-  it.each([[[]], [["--yes"]]])("saves more frequent checks at once, with the options %j", async (options) => {
+  it.each(WITH_AND_WITHOUT_YES)("saves more frequent checks at once, with $options", async ({ options }) => {
     const home = newHome();
     new Db(join(home, "data.json")).addStore("Магазин", "https://www.ozon.ru/seller/50771/", "ozon", "competitor", 40);
     const { status, out } = await run(home, ["config", "storeCheckEvery=60", ...options]);
@@ -61,11 +65,11 @@ describe("without a terminal", () => {
     expect(interval(home)).toBe(60);
   });
 
-  it("does not check more often than once an hour", () => {
+  it("does not check more often than once an hour", async () => {
     const home = newHome();
-    const r = spawnSync(process.execPath, cli(["config", "storeCheckEvery=59"]), { env: envFor(home), encoding: "utf8" });
-    expect(r.status).toBe(1);
-    expect(r.stderr).toContain("не меньше 60");
+    const { status, err } = await run(home, ["config", "storeCheckEvery=59"]);
+    expect(status).toBe(1);
+    expect(err).toContain("не меньше 60");
     expect(existsSync(join(home, "config.json"))).toBe(false);
   });
 });

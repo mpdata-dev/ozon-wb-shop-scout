@@ -101,7 +101,7 @@ function explain(res: Response, body: any): string {
     case "unauthorized":
       return `Ключ MPData не подошёл. Проверьте, что скопировали его целиком, или создайте новый: ${KEY_URL}`;
     case "insufficient_credits":
-      return `Кредиты закончились. Докупить: ${BUY_URL}`;
+      return `Не хватает кредитов. Докупить: ${BUY_URL}`;
     case "not_found":
       return "Площадка не знает такого продавца. Проверьте ссылку на магазин.";
     case "rate_limited":

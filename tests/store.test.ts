@@ -184,7 +184,7 @@ describe("failures", () => {
   const problem = (status: number, code: string, extra = {}) => () => ({ status, body: { status, code, detail: "x", credits_charged: 0, ...extra } });
 
   it.each([
-    ["insufficient_credits", problem(402, "insufficient_credits", { credits_required: 5, credits_remaining: 1 }), /^Кредиты закончились\. Докупить: https:\/\/app\.mpdata\.dev\/billing\?/],
+    ["insufficient_credits", problem(402, "insufficient_credits"), /^Не хватает кредитов\. Докупить: https:\/\/app\.mpdata\.dev\/billing\?/],
     ["unauthorized", problem(401, "unauthorized"), /Ключ MPData не подошёл/],
     ["rate_limited", problem(429, "rate_limited", { retry_after_seconds: 60 }), /Слишком много запросов/],
     ["an empty store", () => listing([]), /пустой магазин/],

@@ -26,7 +26,8 @@ export interface StoreInput {
   limit?: number;
 }
 
-function readInput(input: StoreInput) {
+/** Checks the link and the number of products without a request. */
+export function readInput(input: StoreInput) {
   const link = parseStoreLink(String(input.url ?? ""));
   const limit = input.limit ?? link.info.defaultLimit;
   if (!Number.isInteger(limit) || limit < 1 || limit > link.info.maxLimit) {

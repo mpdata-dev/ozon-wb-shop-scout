@@ -55,6 +55,19 @@ describe("the first check", () => {
   });
 });
 
+describe("the check of a link before the key is asked for", () => {
+  it.each([
+    [{ url: "wildberries.ru/seller/1418867", limit: 6000 }, { ok: true }],
+    [{ url: "wildberries.ru/seller/1418867", limit: 7000 }, { error: "Сколько товаров смотреть: целое число от 1 до 6000." }],
+    [{ url: "ozon.ru/product/123456" }, { error: expect.stringContaining("нет номера продавца") }],
+  ])("%j", async (input, answer) => {
+    const before = ctx.db.stores().length;
+    ctx.fetcher.json = async () => { throw new Error("MPData was called"); };
+    expect(await post("/api/stores/validate", input)).toEqual(answer);
+    expect(ctx.db.stores()).toHaveLength(before);
+  });
+});
+
 describe("local dashboard server", () => {
   it("answers on localhost", async () => {
     expect(await call("GET", "/api/overview", { host: `localhost:${PORT}` })).toBe(200);

@@ -59,6 +59,7 @@ ${c.bold("Прочее")}
 
 type Flags = Record<string, string | boolean>;
 
+/** Options without a value. "yes" does nothing: old commands pass it, and it must not take the link for its value. */
 const SWITCHES = new Set(["own", "yes", "no-open"]);
 
 function parse(argv: string[]): { cmd: string; args: string[]; flags: Flags } {

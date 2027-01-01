@@ -1015,19 +1015,31 @@ function storeForm(root, onAdded) {
     <details class="k-fold"><summary><b>Сколько товаров смотреть</b></summary><div class="k-fold-body"><label class="field">Товаров в каждом магазине<input name="limit" type="number" min="1" max="9500" placeholder="Ozon 100, Wildberries 500"></label></div></details>
     <div class="actions"><button class="k-btn k-main" type="submit">Следить</button></div>
   </form><div class="answer" role="status"></div>`;
-  const form = $("form", root), box = $(".answer", root);
-  form.oninput = () => { box.innerHTML = ""; $("[type=submit]", form).classList.remove("k-quiet"); };
+  const form = $("form", root), box = $(".answer", root), submit = $("[type=submit]", form);
+  form.oninput = () => { box.innerHTML = ""; submit.classList.remove("k-quiet"); };
 
   form.onsubmit = async (ev) => {
     ev.preventDefault();
     const urls = form.urls.value.split(/[\s,]+/).filter(Boolean), limit = form.limit.value ? Number(form.limit.value) : undefined;
-    if (state.overview.key === "saved") await follow(urls, limit, $("[type=submit]", form));
-    else askKey(urls, limit, "");
+    if (!urls.length) { box.innerHTML = '<p class="k-bad plain">Нужна ссылка на магазин</p>'; return; }
+    if (state.overview.key === "saved") return follow(urls, limit, submit);
+    const { left, said } = await sendEach("/api/stores/validate", urls, limit);
+    if (left.length < urls.length) askKey(urls, limit, said);
+    else box.innerHTML = said;
   };
+
+  async function sendEach(path, urls, limit) {
+    const stores = [], left = [], refused = [];
+    for (const url of urls) {
+      try { stores.push(await api(path, { method: "POST", body: { url, limit } })); }
+      catch (e) { left.push(url); refused.push([e.message, url.replace(/^https:\/\/(www\.)?|\/$/g, "")]); }
+    }
+    return { stores, left, said: byReason(refused).map((line) => `<p class="k-bad plain">${line}</p>`).join("") };
+  }
 
   function askKey(urls, limit, said) {
     box.innerHTML = `${said}<form>${keyField(state.overview)}<div class="actions"><button class="k-btn k-main" type="submit">Сохранить ключ и следить</button></div></form>`;
-    $("[type=submit]", form).classList.add("k-quiet");
+    submit.classList.add("k-quiet");
     const keyForm = $("form", box);
     keyForm.onsubmit = async (ev) => {
       ev.preventDefault();
@@ -1039,22 +1051,20 @@ function storeForm(root, onAdded) {
   }
 
   async function follow(urls, limit, button) {
-    const added = [], refused = [], left = [], label = button.textContent;
+    const label = button.textContent;
     button.disabled = true;
     button.textContent = "Добавляем…";
-    for (const url of urls) {
-      try { const store = await api("/api/stores", { method: "POST", body: { url, limit } }); added.push(store.name); state.storeId = store.id; }
-      catch (e) { left.push(url); refused.push([e.message, url.replace(/^https:\/\/(www\.)?|\/$/g, "")]); }
-    }
+    const { stores, left, said: refused } = await sendEach("/api/stores", urls, limit);
     button.disabled = false;
     button.textContent = label;
-    const said = `${added.length ? `<p><b>Следим:</b> ${added.map(esc).join(", ")}.</p>` : ""}${byReason(refused).map((line) => `<p class="k-bad plain">${line}</p>`).join("")}`;
+    if (stores.length) state.storeId = stores.at(-1).id;
+    const said = `${stores.length ? `<p><b>Следим:</b> ${stores.map((s) => esc(s.name)).join(", ")}.</p>` : ""}${refused}`;
     await refreshOverview();
     // With a key that was refused the next step is another key, not the same button.
     if (state.overview.key !== "saved" && left.length) askKey(left, limit, said);
-    else { box.innerHTML = said; $("[type=submit]", form).classList.remove("k-quiet"); }
+    else { box.innerHTML = said; submit.classList.remove("k-quiet"); }
     if (!left.length) form.reset();
-    if (added.length) onAdded();
+    if (stores.length) onAdded();
   }
 }
 storeForm($("#add-store"), () => loadStores().catch(fail));
