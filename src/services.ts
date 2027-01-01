@@ -38,11 +38,14 @@ export function readInput(input: StoreInput) {
 
 export async function addStore(ctx: AgentContext, input: StoreInput): Promise<Store> {
   const { info, sellerId, url, limit } = readInput(input);
-  const known = ctx.db.stores().find((s) => s.url === url);
+  const find = () => ctx.db.stores().find((s) => s.url === url);
+  const name = input.name || find()?.name || (await byName(info.name, ctx.fetcher).fetchStoreName(sellerId));
+  // Another add-store may have saved its store during the request. No await from here to the save.
+  ctx.db.reload();
+  const known = find();
   if (known) {
     ctx.db.updateStore(known.id, { limit });
     return known;
   }
-  const name = input.name || (await byName(info.name, ctx.fetcher).fetchStoreName(sellerId));
   return ctx.db.addStore(name, url, info.name, input.kind === "own" ? "own" : "competitor", limit);
 }

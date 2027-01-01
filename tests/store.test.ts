@@ -94,6 +94,16 @@ describe.each([
   });
 });
 
+describe("two programs with one data file", () => {
+  it("add different stores at the same time and both stay", async () => {
+    const other = { ...ctx, db: new Db(ctx.db.path) };
+    await Promise.all([addStore(ctx, { url: "wildberries.ru/seller/1418867" }), addStore(other, { url: "ozon.ru/seller/50771" })]);
+    const saved = new Db(ctx.db.path).stores();
+    expect(saved.map((s) => s.name).sort()).toEqual(["JOYCITY", "Tasty Coffee"]);
+    expect(new Set(saved.map((s) => s.id)).size).toBe(2);
+  });
+});
+
 describe("many products left a whole list at once", () => {
   it("looks them up in turns instead of giving up", async () => {
     const rows = Array.from({ length: 30 }, (_, i) => ({ ...fixture("wb_search.json").products[0], id: String(1000 + i) }));
@@ -154,11 +164,11 @@ describe("a store read in part", () => {
   const part = (some: any[]) => () => listing(some, { products_complete: false, incomplete_reason: "not_loaded", next_cursor: "more" });
 
   it("shows only what the last check read: no old prices, no lookups, no news", async () => {
-    const store = await addStore(ctx, { url: "wildberries.ru/seller/1418867", limit: 60 });
+    let store = await addStore(ctx, { url: "wildberries.ru/seller/1418867", limit: 60 });
     answers["/v1/wb/products"] = () => listing(rows);
     await runSpy(ctx, store);
 
-    await addStore(ctx, { url: store.url, limit: 20 });
+    store = await addStore(ctx, { url: store.url, limit: 20 });
     answers["/v1/wb/products"] = part(rows.slice(0, 20));
     const { summary } = await runSpy(ctx, store);
     expect(summary).toContain("это не весь магазин, смотрим первые 20");
