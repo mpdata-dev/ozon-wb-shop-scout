@@ -511,7 +511,7 @@ dialog::backdrop { background: rgb(8 24 17 / .5); }
     <header class="k-answer" id="setup-head">
       <h1 id="setup-title" tabindex="-1"></h1>
       <p id="setup-intro"></p>
-      <dl class="facts" id="setup-facts" hidden><div><dt>Следующая проверка</dt><dd id="fact-next"></dd></div><div><dt>Уйдёт за месяц</dt><dd id="fact-cost"></dd></div><div id="fact-left-box"><dt>Осталось</dt><dd id="fact-left"></dd></div></dl>
+      <dl class="facts" id="setup-facts" hidden><div><dt>Следующая проверка</dt><dd id="fact-next"></dd></div><div id="fact-left-box"><dt>Осталось</dt><dd id="fact-left"></dd></div></dl>
     </header>
     <div class="tiles">
       <div class="tile started"><h2>За кем следим</h2><ul class="watched" id="watched"></ul></div>
@@ -528,7 +528,6 @@ dialog::backdrop { background: rgb(8 24 17 / .5); }
             <p class="k-note">По этим словам Claude выбирает идеи товаров.</p>
             <label class="field" style="margin-top:16px">Как часто проверять магазины<select name="storeCheckEvery">
               <option value="720">Два раза в день</option><option value="1440">Раз в день</option><option value="2880">Раз в два дня</option><option value="10080">Раз в неделю</option></select></label>
-            <p class="k-note" id="interval-cost" role="status"></p>
             <div class="actions"><button class="k-btn k-quiet" type="submit">Сохранить</button></div>
           </form>
         </div>
@@ -544,7 +543,6 @@ dialog::backdrop { background: rgb(8 24 17 / .5); }
   </section>
 
   <footer class="k-foot" id="foot">
-    <p id="credits"></p>
     <p>Цены и наличие для Москвы. На Ozon сравниваем цену по карте Ozon Банка или банка-партнёра, на Wildberries цену для всех, без WB Кошелька.</p>
   </footer>
 </main>
@@ -883,7 +881,7 @@ function renderToday(o) {
   run.hidden = o.demo || !c.stores;
   run.disabled = o.running;
   run.classList.toggle("k-quiet", c.needsYou > 0);
-  run.textContent = o.running ? "Проверяем…" : `Проверить сейчас, около ${count(o.checkCredits, ...CREDITS)}`;
+  run.textContent = o.running ? "Проверяем…" : "Проверить сейчас";
 
   const link = (tab, text) => `<a href="#${tab}">${text}</a>`;
   const lists = [];
@@ -918,10 +916,7 @@ async function refreshOverview() {
   for (const [id, n] of [["#needs-count", o.counts.needsYou], ["#ideas-count", o.counts.opportunities]]) { $(id).hidden = !n; $(id).textContent = n; }
   $("#example").hidden = !o.demo;
   $("#setup-link").hidden = o.demo;
-  const left = o.creditsLeft == null ? "" : `Осталось ${count(o.creditsLeft, ...CREDITS)}.`;
-  $("#state").textContent = o.demo ? "" : `${o.running ? "Проверяем магазины…" : o.lastChecked ? `Проверено ${when(o.lastChecked)}.` : ""} ${left}`;
-  $("#credits").hidden = !left;
-  $("#credits").textContent = left;
+  $("#state").textContent = o.demo ? "" : o.running ? "Проверяем магазины…" : o.lastChecked ? `Проверено ${when(o.lastChecked)}.` : "";
   renderToday(o);
   renderFirstCheck(o);
 }
@@ -946,7 +941,7 @@ async function loadNeeds() {
 function renderNeeds() {
   const n = state.needs.length, rest = n - state.needsShown;
   $("#needs-title").textContent = n ? `${count(n, "снижение цены ждёт", "снижения цен ждут", "снижений цен ждут")} решения` : "Цены никто не снижал";
-  $("#needs-info").textContent = n ? "Сравните со своей ценой на такой же товар. В вашем кабинете программа ничего не меняет." : "Когда снизят, товар появится здесь.";
+  $("#needs-info").textContent = n ? "Сравните со своей ценой на такой же товар." : "Когда снизят, товар появится здесь.";
   put($("#needs-list"), state.needs.slice(0, state.needsShown).map((e) => eventRow(e, { button: true })).join(""));
   fillTraces();
   $("#needs-actions").hidden = !n;
@@ -1012,13 +1007,13 @@ const keyField = (o) => `<label class="field">Ключ MPData<input name="key" t
   <p class="k-note">Данные даёт MPData. Есть бесплатный тариф, без карты. <a href="${esc(o.keyUrl)}" target="_blank" rel="noopener">Взять ключ</a></p>`;
 const saveKey = (key) => api("/api/key", { method: "POST", body: { key } });
 
-/** Two steps on purpose: first the cost, then the button that spends it. */
+/** Without a key that fits, the form asks for it under the button. */
 function storeForm(root, onAdded) {
   root.innerHTML = `<form>
     <label class="field">Ссылка на магазин конкурента<textarea name="urls" rows="2" placeholder="https://www.ozon.ru/seller/…" required></textarea></label>
     <p class="k-note">Откройте магазин на Ozon или Wildberries и скопируйте адрес страницы. Если магазинов несколько, вставьте каждый адрес с новой строки.</p>
-    <details class="k-fold"><summary><b>Сколько товаров смотреть</b></summary><div class="k-fold-body"><label class="field">Товаров в каждом магазине<input name="limit" type="number" min="1" max="9500" placeholder="Ozon 100, Wildberries 500"></label><p class="k-note">Один кредит это около 8 товаров Ozon или до 100 товаров Wildberries.</p></div></details>
-    <div class="actions"><button class="k-btn k-main" type="submit">Посчитать расход</button><span class="k-note">Сначала покажем, сколько кредитов уйдёт, и подождём вашего «да».</span></div>
+    <details class="k-fold"><summary><b>Сколько товаров смотреть</b></summary><div class="k-fold-body"><label class="field">Товаров в каждом магазине<input name="limit" type="number" min="1" max="9500" placeholder="Ozon 100, Wildberries 500"></label></div></details>
+    <div class="actions"><button class="k-btn k-main" type="submit">Следить</button></div>
   </form><div class="answer" role="status"></div>`;
   const form = $("form", root), box = $(".answer", root);
   form.oninput = () => { box.innerHTML = ""; $("[type=submit]", form).classList.remove("k-quiet"); };
@@ -1026,38 +1021,37 @@ function storeForm(root, onAdded) {
   form.onsubmit = async (ev) => {
     ev.preventDefault();
     const urls = form.urls.value.split(/[\s,]+/).filter(Boolean), limit = form.limit.value ? Number(form.limit.value) : undefined;
-    try {
-      const e = await api("/api/estimate", { method: "POST", body: { stores: urls.map((url) => ({ url, limit })) } });
-      ask(e.stores.filter((s) => !s.error), limit, `${e.stores.map((s) => `<p class="${s.error ? "k-bad plain" : ""}">${esc(s.error ?? s.text)}</p>`).join("")}${e.stores.some((s) => !s.error) ? `<p>${esc(e.total)}</p>` : ""}`);
-    } catch (e) { fail(e); }
+    if (state.overview.key === "saved") await follow(urls, limit, $("[type=submit]", form));
+    else askKey(urls, limit, "");
   };
 
-  function ask(stores, limit, said) {
-    const o = state.overview, needsKey = o.key !== "saved";
-    box.innerHTML = `${said}${stores.length ? `<form>${needsKey ? keyField(o) : ""}<div class="actions"><button class="k-btn k-main" type="submit">${needsKey ? "Сохранить ключ и следить" : "Следить"} за ${stores.length === 1 ? "магазином" : "магазинами"}</button></div></form>` : ""}`;
-    const agree = $("form", box);
-    if (!agree) return;
+  function askKey(urls, limit, said) {
+    box.innerHTML = `${said}<form>${keyField(state.overview)}<div class="actions"><button class="k-btn k-main" type="submit">Сохранить ключ и следить</button></div></form>`;
     $("[type=submit]", form).classList.add("k-quiet");
-    agree.onsubmit = async (ev) => {
+    const keyForm = $("form", box);
+    keyForm.onsubmit = async (ev) => {
       ev.preventDefault();
-      const button = $("button", agree);
+      const button = $("button", keyForm);
       button.disabled = true;
-      try { if (needsKey) await saveKey(agree.key.value); } catch (e) { button.disabled = false; return fail(e); }
-      button.textContent = "Добавляем…";
-      await follow(stores, limit);
+      try { await saveKey(keyForm.key.value); } catch (e) { button.disabled = false; return fail(e); }
+      await follow(urls, limit, button);
     };
   }
 
-  async function follow(stores, limit) {
-    const added = [], refused = [], left = [];
-    for (const s of stores) {
-      try { const store = await api("/api/stores", { method: "POST", body: { url: s.url, limit } }); added.push(store.name); state.storeId = store.id; }
-      catch (e) { left.push(s); refused.push([e.message, s.url.replace(/^https:\/\/(www\.)?|\/$/g, "")]); }
+  async function follow(urls, limit, button) {
+    const added = [], refused = [], left = [], label = button.textContent;
+    button.disabled = true;
+    button.textContent = "Добавляем…";
+    for (const url of urls) {
+      try { const store = await api("/api/stores", { method: "POST", body: { url, limit } }); added.push(store.name); state.storeId = store.id; }
+      catch (e) { left.push(url); refused.push([e.message, url.replace(/^https:\/\/(www\.)?|\/$/g, "")]); }
     }
+    button.disabled = false;
+    button.textContent = label;
     const said = `${added.length ? `<p><b>Следим:</b> ${added.map(esc).join(", ")}.</p>` : ""}${byReason(refused).map((line) => `<p class="k-bad plain">${line}</p>`).join("")}`;
     await refreshOverview();
     // With a key that was refused the next step is another key, not the same button.
-    if (state.overview.key !== "saved") ask(left, limit, said);
+    if (state.overview.key !== "saved" && left.length) askKey(left, limit, said);
     else { box.innerHTML = said; $("[type=submit]", form).classList.remove("k-quiet"); }
     if (!left.length) form.reset();
     if (added.length) onAdded();
@@ -1120,10 +1114,7 @@ async function loadSetup() {
   if (!f.contains(document.activeElement)) { f.niche.value = settings.niche; f.storeCheckEvery.value = settings.storeCheckEvery; }
   $("#setup-head").classList.toggle("hero", started);
   $("#setup-facts").hidden = !started;
-  if (started) {
-    await loadWatched(o, settings.storeCheckEvery);
-    showIntervalCost().then((monthly) => { $("#fact-cost").textContent = `около ${count(monthly, "кредита", "кредитов", "кредитов")}`; }).catch(() => {});
-  }
+  if (started) await loadWatched(o, settings.storeCheckEvery);
 
   $("#key-state").textContent = { none: "Ключа пока нет, без него программа не прочитает магазины.", saved: "Ключ сохранён на этом компьютере и уходит только в MPData.", refused: "Этот ключ не подошёл, вставьте другой." }[o.key];
   put($("#setup-key"), `${keyField(o)}<div class="actions"><button class="k-btn k-quiet" type="submit">${o.key === "saved" ? "Заменить ключ" : "Сохранить ключ"}</button></div>`);
@@ -1140,12 +1131,6 @@ async function loadWatched(o, every) {
   $("#fact-left").textContent = o.creditsLeft == null ? "" : count(o.creditsLeft, ...CREDITS);
   put($("#watched"), stores.map((s) => `<li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="32" r="13"/><circle cx="44" cy="32" r="13"/></svg><div><b>${esc(s.name)}</b><span>${MARKET[s.platform]}, ${s.productCount ? count(s.productCount, ...PRODUCTS) : "ещё не проверен"}</span></div><span>${s.lastError ? "не проверился" : s.lastChecked ? when(s.lastChecked) : ""}</span></li>`).join(""));
 }
-async function showIntervalCost() {
-  const { total, monthly } = await api("/api/estimate", { method: "POST", body: { stores: [], storeCheckEvery: Number($("#setup-profile").storeCheckEvery.value) } });
-  $("#interval-cost").textContent = total;
-  return monthly;
-}
-$("#setup-profile").storeCheckEvery.onchange = () => showIntervalCost().catch(fail);
 $("#setup-profile").onsubmit = async (ev) => {
   ev.preventDefault();
   const f = ev.target;
@@ -1177,7 +1162,7 @@ window.addEventListener("hashchange", () => { const t = location.hash.slice(1); 
 
 refreshOverview().then(async () => {
   const o = state.overview, wanted = location.hash.slice(1);
-  if (o.demo) $("#add-section").innerHTML = `<h2>Следите за своими конкурентами</h2><p class="k-reading">Закройте пример и запустите в терминале <b>${esc(o.runCommand)} run</b>. Программа попросит ссылку на магазин и сразу покажет расход.</p>`;
+  if (o.demo) $("#add-section").innerHTML = `<h2>Следите за своими конкурентами</h2><p class="k-reading">Закройте пример и запустите в терминале <b>${esc(o.runCommand)} run</b>. Программа попросит ссылку на магазин.</p>`;
   await show(wanted in loaders && !(o.demo && wanted === "setup") ? wanted : "today");
   setInterval(() => refreshOverview().catch(() => {}), 30_000);
 }).catch(() => { $("#offline").hidden = false; });

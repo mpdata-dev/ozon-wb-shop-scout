@@ -16,7 +16,7 @@ npm run dev -- doctor
 
 ```
 src/
-  adapters/      Ozon и Wildberries: ссылки, какую цену сравнивать, сколько товаров в кредите
+  adapters/      Ozon и Wildberries: ссылки, какую цену сравнивать
   agents/        spy (что изменилось), scout (идеи), brief (сводка), planner (расписание)
   http.ts        запросы к MPData: ключ, повторы, понятные ошибки
   brain.ts       как программа спрашивает Claude (Claude Code, API или никак)
@@ -31,4 +31,3 @@ tests/           vitest, вместо сети сохранённые ответ
 
 - `npm test` и `npm run typecheck` проходят.
 - К новой логике есть проверка, к новому полю ответа — пример в `tests/fixtures/`.
-- Программа только советует и ничего не меняет в кабинете продавца.

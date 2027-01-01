@@ -41,7 +41,7 @@ function call(method: string, path: string, headers: Record<string, string>, bod
 const post = async (path: string, body: unknown) => (await fetch(`http://127.0.0.1:${PORT}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
 
 describe("the first check", () => {
-  it("starts once, right after the seller agreed to its cost", async () => {
+  it("starts once, right after the store is added", async () => {
     const calls: string[] = [];
     ctx.fetcher.json = async (path: string) => {
       calls.push(path);

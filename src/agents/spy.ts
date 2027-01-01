@@ -201,7 +201,6 @@ function markOutdatedCuts(db: Db, storeId: number, gone: Set<string>, thresholdP
 export async function runSpy(ctx: AgentContext, store: Store): Promise<AgentResult> {
   const adapter = byName(store.platform, ctx.fetcher);
   ctx.log(`🕵️  Смотрим магазин ${store.name} (${store.url})`);
-  const spentBefore = ctx.fetcher.spent;
   try {
     const { products, complete, cut } = await adapter.fetchCatalog(parseStoreLink(store.url).sellerId, store.limit);
     if (!products.length) throw new Error("площадка показала пустой магазин. Старые данные оставили, проверим в следующий раз");
@@ -237,7 +236,6 @@ export async function runSpy(ctx: AgentContext, store: Store): Promise<AgentResu
         : `${store.name}: проверили ${count(products.length, "товар", "товара", "товаров")}, ${events ? count(events, "изменение", "изменения", "изменений") : "изменений нет"}`,
       complete ? "" : cut ? `это не весь магазин, смотрим первые ${products.length}` : "список прочитан не весь",
       unchecked > 0 ? `${count(unchecked, "товар пропал", "товара пропали", "товаров пропали")} из списка, сверим позже` : "",
-      creditsText(ctx, spentBefore),
     ];
     return { summary: summary.filter(Boolean).join("; "), events };
   } catch (e) {
@@ -245,10 +243,4 @@ export async function runSpy(ctx: AgentContext, store: Store): Promise<AgentResu
     ctx.db.updateStore(store.id, { lastChecked: now(), lastError: msg });
     throw new Error(`${store.name}: ${msg}`);
   }
-}
-
-function creditsText({ fetcher }: AgentContext, spentBefore: number): string {
-  const spent = fetcher.spent - spentBefore;
-  if (!spent) return "";
-  return `кредитов потрачено ${spent}${fetcher.remaining == null ? "" : `, осталось ${fetcher.remaining}`}`;
 }

@@ -9,7 +9,7 @@ import { MIN_CHECK_MINUTES, saveKey, saveSettings } from "./config.js";
 import { KEY_URL } from "./http.js";
 import { minutesAgo } from "./db.js";
 import { EVENT_TYPES, type EventStatus, type EventType } from "./models.js";
-import { addStore, checkAllCredits, estimateStores, type StoreInput } from "./services.js";
+import { addStore, type StoreInput } from "./services.js";
 import { RUN, VERSION } from "./version.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -45,7 +45,6 @@ export function startServer(ctx: AgentContext, opts: ServerOptions) {
     }],
     ["GET", /^\/api\/stores$/, () => ctx.db.stores().map((s) => ({ ...s, ...ctx.db.storeStats(s.id) }))],
     ["POST", /^\/api\/stores$/, async (_m, body) => guardDemo(opts) ?? addAndCheck(ctx, body)],
-    ["POST", /^\/api\/estimate$/, (_m, body) => guardDemo(opts) ?? estimateStores(ctx, body.stores, body.storeCheckEvery)],
     ["POST", /^\/api\/key$/, (_m, body) => guardDemo(opts) ?? (saveKey(body.key), { ok: true })],
     ["DELETE", /^\/api\/stores\/(\d+)$/, (m) => guardDemo(opts) ?? (ctx.db.removeStore(Number(m[1])), { ok: true })],
     ["GET", /^\/api\/stores\/(\d+)\/products$/, (m) =>
@@ -123,7 +122,7 @@ export function startServer(ctx: AgentContext, opts: ServerOptions) {
   return server;
 }
 
-/** The seller has just agreed to the cost of the first check, so it starts at once. */
+/** The first check starts at once. */
 async function addAndCheck(ctx: AgentContext, input: StoreInput) {
   const store = await addStore(ctx, input);
   void cycle(ctx);
@@ -185,7 +184,6 @@ function overview(ctx: AgentContext, opts: ServerOptions) {
     brainMode: ctx.brain.mode,
     niche: settings.niche,
     key: ctx.fetcher.keyState(),
-    checkCredits: checkAllCredits(ctx),
     keyUrl: KEY_URL,
     runCommand: RUN,
     creditsLeft: ctx.fetcher.remaining,
